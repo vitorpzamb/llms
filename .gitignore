@@ -1,4 +1,21 @@
-﻿venv/
-chroma_db/
+﻿# ambiente Python
+venv/
+.venv/
 __pycache__/
-*.png
+*.pyc
+
+# base vetorial (recriada pelo scripts/01_embeddings.py)
+dados/chroma_db/
+
+# resultados brutos (ficam na Release do GitHub)
+resultados_v3/resultados_P*.csv
+*.zip
+
+# rodadas antigas e testes
+resultados_v2/
+resultados_v3/teste/
+resultados_v3/teste_p5/
+v1/
+
+# temporários
+arvore.txt

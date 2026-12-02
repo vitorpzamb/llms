@@ -1,0 +1,714 @@
+
+==========================================================================================
+1. CONFIGURAÇÃO DAS RODADAS E DO ÍNDICE
+==========================================================================================
+--- dados\indice_info.txt ---
+Gerado em: 2026-11-12 21:53:40
+Corpus: enelpol/rag-mini-bioasq (text-corpus)
+Trechos indexados: 40181
+Modelo de embedding: all-MiniLM-L6-v2 (normalizado)
+Distância: cosseno (hnsw:space=cosine)
+chromadb: 1.5.9
+Duração: 100s
+
+--- resultados_v3/config_rodada.json ---
+{
+ "inicio": "2026-11-16 17:47:26",
+ "modelos": [
+  "llama3",
+  "mistral",
+  "gemma:2b"
+ ],
+ "digests_ollama": {
+  "gemma:2b": "b50d6c999e59",
+  "mistral:latest": "6577803aa9a0",
+  "llama3:latest": "365c0bd3c000"
+ },
+ "versao_ollama": "0.40.16",
+ "opcoes_llm": {
+  "temperature": 0,
+  "num_predict": 512,
+  "num_ctx": 4096
+ },
+ "top_k": 3,
+ "pool_p3": 20,
+ "bloco": 100,
+ "controle_cache": "modelo descarregado ao fim de cada pipeline em cada bloco",
+ "k_clusters": 15,
+ "n_clusters_p4": 3,
+ "modelo_embedding": "all-MiniLM-L6-v2",
+ "reranker": "ncbi/MedCPT-Cross-Encoder",
+ "n_perguntas": 4719,
+ "n_trechos": 40181,
+ "versoes": {
+  "torch": "2.15.0+cu134",
+  "transformers": "5.22.2",
+  "sentence_transformers": "6.3.0",
+  "chromadb": "1.5.9",
+  "nltk": "3.10.4"
+ }
+}
+
+--- resultados_v3/config_rodada_p5.json ---
+{
+ "inicio": "2026-11-17 18:08:22",
+ "pipeline": "P5 (oráculo)",
+ "modelos": [
+  "llama3",
+  "mistral",
+  "gemma:2b"
+ ],
+ "digests_ollama": {
+  "gemma:2b": "b50d6c999e59",
+  "mistral:latest": "6577803aa9a0",
+  "llama3:latest": "365c0bd3c000"
+ },
+ "versao_ollama": "0.40.16",
+ "opcoes_llm": {
+  "temperature": 0,
+  "num_predict": 512,
+  "num_ctx": 4096
+ },
+ "bloco": 100,
+ "controle_cache": "modelo descarregado ao fim de cada bloco",
+ "trechos": "até 3 trechos corretos do gabarito, os mais parecidos com a pergunta"
+}
+
+==========================================================================================
+2. DATASET E CORPUS
+==========================================================================================
+Perguntas: 4,719   |   Trechos no corpus: 40,181
+Trechos relevantes por pergunta (no gabarito): média 9.03 | mediana 6 | mín 1 | máx 157
+  dos quais existem no corpus:                 média 9.03 | mediana 6 | perguntas com 0: 0 | com menos de 3: 1306 (27.7%)
+Pergunta                 palavras: média    8.6 | mediana     8 | p95    15 | máx 30
+Resposta de referência   palavras: média   35.6 | mediana    24 | p95   105 | máx 417
+Trecho do corpus         palavras: média  210.3 | mediana   204 | p95   337 | máx 4215
+Trechos do corpus que são relevantes para alguma pergunta: 40,181 (100.0%)
+Tokens por trecho, all-MiniLM-L6-v2: média 341 | mediana 327 | p95 564 | acima de 256: 29,058 (72.3%)
+Tokens por trecho, MedCPT (só o trecho): média 292 | mediana 277 | p95 489 | acima de 512: 1,623 (4.0%)
+
+==========================================================================================
+3. AGRUPAMENTO (K-MEANS)
+==========================================================================================
+ k  inercia  silhueta  menor_cluster  maior_cluster  frac_busca_esperada
+ 5 31001.91    0.0658           6170           9778               0.2048
+10 29491.47    0.0641           2085           5274               0.1081
+15 28596.00    0.0626           1801           3707               0.0697
+20 28062.77    0.0577            712           2931               0.0552
+30 27195.42    0.0625            672           2447               0.0371
+40 26546.88    0.0651            497           2070               0.0279
+50 26047.44    0.0675            284           2051               0.0233
+
+Tamanho dos grupos (trechos):
+ K  menor  mediana  maior  maior/menor   cv  %_maior
+ 5   6170     7952   9778          1.6 0.17     24.3
+10   2085     4359   5274          2.5 0.30     13.1
+15   1801     2710   3707          2.1 0.22      9.2
+20    712     2076   2931          4.1 0.33      7.3
+30    672     1339   2447          3.6 0.34      6.1
+40    497      970   2070          4.2 0.34      5.2
+50    284      758   2051          7.2 0.41      5.1
+
+K = 15, trechos por grupo:
+ cluster  n_trechos  %_corpus
+       0       1907      4.75
+       1       2174      5.41
+       2       3644      9.07
+       3       3276      8.15
+       4       3055      7.60
+       5       2477      6.16
+       6       2762      6.87
+       7       2318      5.77
+       8       3707      9.23
+       9       2882      7.17
+      10       2710      6.74
+      11       2344      5.83
+      12       1801      4.48
+      13       2085      5.19
+      14       3039      7.56
+
+==========================================================================================
+4. TESTES DE BUSCA ANTES DA RODADA (03 e 03b)
+==========================================================================================
+
+--- resultados_v2/teste_busca.csv ---
+             metodo  acerto_3  acerto_5  espaco_busca_pct  rota_certa_pct
+P2 (corpus inteiro)      74.1      78.3             100.0             NaN
+Teto do P3 (top-20)      86.1       NaN             100.0             NaN
+             P4 K=5      61.5      64.7              20.6            79.3
+            P4 K=10      58.0      60.8              10.6            73.2
+            P4 K=15      56.1      58.8               6.9            70.0
+            P4 K=20      54.7      57.3               5.6            67.9
+            P4 K=30      53.3      55.9               3.7            64.8
+            P4 K=40      51.4      53.7               2.8            62.0
+            P4 K=50      51.2      53.6               2.4            61.3
+P3 ms-marco (atual)      82.5      84.3             100.0             NaN
+          P3 MedCPT      83.0      84.7             100.0             NaN
+
+--- resultados_v2/teste_busca_p4.csv ---
+             metodo    k  n_clusters  acerto_3  acerto_5  espaco_busca_pct  rota_certa_pct  perda_vs_p2
+P2 (corpus inteiro)  NaN         NaN      74.1      78.3             100.0             NaN          0.0
+                 P4  5.0         1.0      61.5      64.7              20.6            79.3        -12.6
+                 P4  5.0         2.0      70.2      73.8              41.1            91.9         -3.9
+                 P4  5.0         3.0      72.7      76.6              60.5            96.4         -1.4
+                 P4 10.0         1.0      58.0      60.8              10.6            73.2        -16.1
+                 P4 10.0         2.0      66.9      70.4              21.1            86.3         -7.2
+                 P4 10.0         3.0      70.2      73.9              31.4            91.6         -3.9
+                 P4 15.0         1.0      56.1      58.8               6.9            70.0        -18.0
+                 P4 15.0         2.0      64.6      68.0              14.0            82.6         -9.5
+                 P4 15.0         3.0      68.4      71.8              20.9            88.0         -5.7
+                 P4 20.0         1.0      54.7      57.3               5.6            67.9        -19.4
+                 P4 20.0         2.0      63.5      66.6              11.1            80.6        -10.6
+                 P4 20.0         3.0      67.0      70.4              16.5            85.9         -7.1
+                 P4 30.0         1.0      53.3      55.9               3.7            64.8        -20.8
+                 P4 30.0         2.0      61.5      64.4               7.4            76.7        -12.6
+                 P4 30.0         3.0      65.0      68.2              11.1            82.2         -9.1
+                 P4 40.0         1.0      51.4      53.7               2.8            62.0        -22.7
+                 P4 40.0         2.0      60.1      63.1               5.7            74.4        -14.0
+                 P4 40.0         3.0      63.4      66.7               8.5            80.3        -10.7
+                 P4 50.0         1.0      51.2      53.6               2.4            61.3        -22.9
+                 P4 50.0         2.0      59.4      62.3               4.8            72.4        -14.7
+                 P4 50.0         3.0      63.1      66.2               7.1            77.9        -11.0
+
+==========================================================================================
+5. INTEGRIDADE DA V3 E DO P5
+==========================================================================================
+pipeline   modelo  linhas  faltando  duplicadas  vazias  cortadas_512  maior_prompt
+      P1 gemma:2b    4719         0           0       0             1           100
+      P1   llama3    4719         0           0       0             0            87
+      P1  mistral    4719         0           0       0             0            97
+      P2 gemma:2b    4719         0           0       0             0          3046
+      P2   llama3    4719         0           0       0             1          3107
+      P2  mistral    4719         0           0       0             2          3616
+      P3 gemma:2b    4719         0           0       0             0          3216
+      P3   llama3    4719         0           0       0             1          3448
+      P3  mistral    4719         0           0       0             1          3828
+      P4 gemma:2b    4719         0           0       0             0          3105
+      P4   llama3    4719         0           0       0             1          3107
+      P4  mistral    4719         0           0       0             1          3616
+      P5 gemma:2b    4719         0           0       0             0          3984
+      P5   llama3    4719         0           0       0             3          3938
+      P5  mistral    4719         0           0       0             0          4063
+erros.csv: não existe (nenhum erro)
+erros_p5.csv: não existe (nenhum erro)
+
+==========================================================================================
+6. RECUPERAÇÃO NA RODADA (a busca não depende do modelo; usado o llama3)
+==========================================================================================
+pipeline  acerto@3_%  relevantes_entre_os_3  precisao@3_%  3_de_3_relevantes_%  trechos_enviados_médio
+      P2        74.1                   1.49          49.7                 28.3                    3.00
+      P3        83.0                   1.77          59.0                 38.0                    3.00
+      P4        68.4                   1.37          45.6                 25.7                    3.00
+      P5       100.0                   2.52         100.0                 72.3                    2.52
+
+P3: cobertura dos 20 candidatos (algum relevante entre os 20): 86.1%
+P3: nota média do reranker nos 3 escolhidos: média 0.837 | mediana 1.000
+
+P4: rota certa (algum relevante nos 3 grupos escolhidos): 88.0%
+P4: espaço de busca (% do corpus): média 20.9 | mediana 20.7 | mín 14.6 | máx 26.4
+P4: comparações por pergunta: média 8,394 de 40,181
+P4: quantas vezes cada grupo foi escolhido: 0:1243, 1:653, 2:1302, 3:600, 4:1204, 5:612, 6:664, 7:733, 8:1550, 9:1250, 10:1543, 11:645, 12:324, 13:852, 14:982
+
+Sobreposição dos trechos recuperados:
+    par  mesmos_3_trechos_%  mesma_ordem_%  trechos_em_comum_médio
+P2 x P3                11.4            7.1                    1.44
+P2 x P4                73.2           73.2                    2.57
+P3 x P4                 9.9            6.1                    1.29
+P2 x P5                28.3           28.2                    1.49
+P3 x P5                12.8            6.8                    1.35
+
+==========================================================================================
+7. QUALIDADE (METEOR e cosseno)
+==========================================================================================
+
+METEOR por pipeline e modelo:
+                    média      dp  mediana     p25     p75
+pipeline modelo                                           
+P1       gemma:2b  0.2332  0.1522   0.1947  0.1269  0.3024
+         llama3    0.2922  0.1369   0.2714  0.1936  0.3661
+         mistral   0.2910  0.1492   0.2629  0.1806  0.3780
+P2       gemma:2b  0.2577  0.1946   0.2012  0.1111  0.3541
+         llama3    0.3231  0.1895   0.2814  0.1850  0.4188
+         mistral   0.3317  0.2077   0.2790  0.1755  0.4442
+P3       gemma:2b  0.2766  0.2032   0.2190  0.1217  0.3810
+         llama3    0.3410  0.1933   0.3024  0.1975  0.4482
+         mistral   0.3483  0.2110   0.3005  0.1879  0.4693
+P4       gemma:2b  0.2489  0.1911   0.1922  0.1049  0.3413
+         llama3    0.3112  0.1848   0.2703  0.1770  0.4030
+         mistral   0.3216  0.2029   0.2729  0.1695  0.4286
+P5       gemma:2b  0.2932  0.2086   0.2344  0.1333  0.4061
+         llama3    0.3718  0.2023   0.3306  0.2230  0.4811
+         mistral   0.3761  0.2169   0.3322  0.2074  0.5068
+
+METEOR médio (linhas = pipeline, colunas = modelo):
+modelo    gemma:2b  llama3  mistral  média_3_modelos
+pipeline                                            
+P1          0.2332  0.2922   0.2910           0.2722
+P2          0.2577  0.3231   0.3317           0.3042
+P3          0.2766  0.3410   0.3483           0.3219
+P4          0.2489  0.3112   0.3216           0.2939
+P5          0.2932  0.3718   0.3761           0.3470
+
+COSSENO por pipeline e modelo:
+                    média      dp  mediana     p25     p75
+pipeline modelo                                           
+P1       gemma:2b  0.6712  0.1737   0.6981  0.5915  0.7919
+         llama3    0.7316  0.1540   0.7638  0.6675  0.8378
+         mistral   0.7354  0.1558   0.7674  0.6664  0.8455
+P2       gemma:2b  0.6947  0.1745   0.7249  0.6045  0.8235
+         llama3    0.7364  0.1705   0.7773  0.6616  0.8552
+         mistral   0.7496  0.1695   0.7898  0.6733  0.8677
+P3       gemma:2b  0.7068  0.1709   0.7361  0.6203  0.8324
+         llama3    0.7517  0.1621   0.7918  0.6871  0.8603
+         mistral   0.7645  0.1598   0.8020  0.6952  0.8743
+P4       gemma:2b  0.6883  0.1748   0.7145  0.5952  0.8179
+         llama3    0.7241  0.1740   0.7643  0.6412  0.8480
+         mistral   0.7390  0.1732   0.7800  0.6550  0.8628
+P5       gemma:2b  0.7209  0.1622   0.7500  0.6377  0.8376
+         llama3    0.7759  0.1450   0.8052  0.7177  0.8686
+         mistral   0.7874  0.1431   0.8149  0.7244  0.8855
+
+COSSENO médio (linhas = pipeline, colunas = modelo):
+modelo    gemma:2b  llama3  mistral  média_3_modelos
+pipeline                                            
+P1          0.6712  0.7316   0.7354           0.7128
+P2          0.6947  0.7364   0.7496           0.7269
+P3          0.7068  0.7517   0.7645           0.7410
+P4          0.6883  0.7241   0.7390           0.7171
+P5          0.7209  0.7759   0.7874           0.7614
+
+Teto extrativo: METEOR 0.4624 | cosseno 0.7919
+Média de cada pipeline como % do teto extrativo e do P5 (mesmo modelo):
+  METEOR, % do teto:
+modelo    gemma:2b  llama3  mistral
+pipeline                           
+P1            50.4    63.2     62.9
+P2            55.7    69.9     71.7
+P3            59.8    73.7     75.3
+P4            53.8    67.3     69.5
+P5            63.4    80.4     81.4
+  METEOR, % do P5:
+modelo    gemma:2b  llama3  mistral
+pipeline                           
+P1            79.6    78.6     77.4
+P2            87.9    86.9     88.2
+P3            94.3    91.7     92.6
+P4            84.9    83.7     85.5
+P5           100.0   100.0    100.0
+  Cosseno, % do P5:
+modelo    gemma:2b  llama3  mistral
+pipeline                           
+P1            93.1    94.3     93.4
+P2            96.4    94.9     95.2
+P3            98.0    96.9     97.1
+P4            95.5    93.3     93.9
+P5           100.0   100.0    100.0
+  Quanto de lacuna P1 -> P5 cada pipeline fecha (METEOR, %):
+modelo    gemma:2b  llama3  mistral
+pipeline                           
+P1             0.0     0.0      0.0
+P2            40.8    38.9     47.8
+P3            72.3    61.3     67.2
+P4            26.2    23.8     35.9
+P5           100.0   100.0    100.0
+
+==========================================================================================
+8. COMPARAÇÕES PAR A PAR (mesma pergunta e modelo; descritivo, sem teste)
+==========================================================================================
+
+METEOR:
+    par   modelo  dif_média  dif_mediana  A_vence_%  empate_%  B_vence_%
+P2 - P1 gemma:2b     0.0245       0.0000       48.9       1.7       49.4
+P2 - P1   llama3     0.0309       0.0046       51.7       0.4       47.9
+P2 - P1  mistral     0.0406       0.0158       55.7       0.5       43.8
+P3 - P1 gemma:2b     0.0434       0.0091       55.1       1.4       43.6
+P3 - P1   llama3     0.0487       0.0191       56.5       0.5       43.0
+P3 - P1  mistral     0.0572       0.0240       58.3       0.4       41.3
+P4 - P1 gemma:2b     0.0157      -0.0033       46.3       1.8       51.9
+P4 - P1   llama3     0.0189      -0.0031       48.3       0.5       51.2
+P4 - P1  mistral     0.0305       0.0082       52.9       0.5       46.6
+P3 - P2 gemma:2b     0.0189       0.0000       40.2      29.6       30.2
+P3 - P2   llama3     0.0178       0.0000       47.3      14.4       38.3
+P3 - P2  mistral     0.0166       0.0000       44.4      18.2       37.3
+P4 - P2 gemma:2b    -0.0087       0.0000        6.6      80.6       12.8
+P4 - P2   llama3    -0.0120       0.0000       10.1      75.0       14.9
+P4 - P2  mistral    -0.0101       0.0000       10.3      75.8       13.9
+P3 - P4 gemma:2b     0.0276       0.0000       44.3      27.1       28.6
+P3 - P4   llama3     0.0298       0.0005       50.4      12.5       37.1
+P3 - P4  mistral     0.0267       0.0000       47.1      16.4       36.5
+P5 - P3 gemma:2b     0.0166       0.0000       41.8      24.9       33.4
+P5 - P3   llama3     0.0308       0.0020       51.7      11.5       36.8
+P5 - P3  mistral     0.0279       0.0000       47.0      17.8       35.1
+P5 - P1 gemma:2b     0.0599       0.0199       58.0       1.3       40.6
+P5 - P1   llama3     0.0795       0.0484       64.1       0.3       35.6
+P5 - P1  mistral     0.0851       0.0505       64.5       0.3       35.1
+
+COSSENO:
+    par   modelo  dif_média  dif_mediana  A_vence_%  empate_%  B_vence_%
+P2 - P1 gemma:2b     0.0234       0.0104       55.5       0.3       44.2
+P2 - P1   llama3     0.0048       0.0082       54.0       0.1       45.9
+P2 - P1  mistral     0.0141       0.0146       57.3       0.2       42.5
+P3 - P1 gemma:2b     0.0356       0.0193       59.4       0.2       40.3
+P3 - P1   llama3     0.0200       0.0179       58.4       0.1       41.6
+P3 - P1  mistral     0.0291       0.0220       61.9       0.1       38.0
+P4 - P1 gemma:2b     0.0171       0.0069       53.7       0.4       45.9
+P4 - P1   llama3    -0.0075       0.0013       50.5       0.0       49.4
+P4 - P1  mistral     0.0035       0.0077       54.1       0.2       45.8
+P3 - P2 gemma:2b     0.0121       0.0000       40.7      25.4       33.9
+P3 - P2   llama3     0.0152       0.0000       47.8      13.0       39.2
+P3 - P2  mistral     0.0149       0.0000       45.7      17.0       37.4
+P4 - P2 gemma:2b    -0.0064       0.0000        9.2      79.1       11.7
+P4 - P2   llama3    -0.0123       0.0000        8.9      74.6       16.4
+P4 - P2  mistral    -0.0106       0.0000        9.3      75.3       15.4
+P3 - P4 gemma:2b     0.0185       0.0000       43.1      22.9       34.0
+P3 - P4   llama3     0.0276       0.0014       51.5      11.2       37.3
+P3 - P4  mistral     0.0255       0.0000       49.5      15.1       35.5
+P5 - P3 gemma:2b     0.0141       0.0000       42.4      21.2       36.4
+P5 - P3   llama3     0.0242       0.0012       51.1      10.5       38.4
+P5 - P3  mistral     0.0229       0.0000       47.7      16.8       35.6
+P5 - P1 gemma:2b     0.0497       0.0280       62.3       0.3       37.4
+P5 - P1   llama3     0.0443       0.0333       64.8       0.1       35.0
+P5 - P1  mistral     0.0519       0.0353       67.8       0.1       32.1
+
+==========================================================================================
+9. QUALIDADE QUANDO A BUSCA ACERTA x QUANDO ERRA (acerto@3)
+==========================================================================================
+pipeline   modelo  meteor_acerta  meteor_erra  P1_nas_que_acerta  P1_nas_que_erra  cos_acerta  cos_erra
+      P2 gemma:2b         0.2825       0.1865             0.2372           0.2217      0.7261    0.6045
+      P2   llama3         0.3541       0.2344             0.2937           0.2882      0.7764    0.6217
+      P2  mistral         0.3612       0.2472             0.2926           0.2866      0.7874    0.6413
+      P3 gemma:2b         0.2944       0.1898             0.2356           0.2214      0.7286    0.6006
+      P3   llama3         0.3612       0.2423             0.2928           0.2895      0.7768    0.6291
+      P3  mistral         0.3673       0.2555             0.2923           0.2849      0.7883    0.6483
+      P4 gemma:2b         0.2813       0.1791             0.2385           0.2218      0.7266    0.6055
+      P4   llama3         0.3489       0.2296             0.2934           0.2898      0.7732    0.6180
+      P4  mistral         0.3578       0.2433             0.2910           0.2911      0.7853    0.6390
+(P1_nas_que_...: nota do P1 nas mesmas perguntas, para separar o efeito do contexto da dificuldade da pergunta)
+
+==========================================================================================
+10. CARACTERÍSTICAS DAS RESPOSTAS
+==========================================================================================
+                   palavras_média  palavras_mediana  tokens_resp_média  cortadas_512  diz_que_falta_info_%
+pipeline modelo                                                                                           
+P1       gemma:2b            31.0              29.0               42.4             1                   7.4
+         llama3              54.8              54.0               79.8             0                   0.0
+         mistral             42.8              42.0               73.6             0                   0.1
+P2       gemma:2b            27.4              24.0               38.3             0                  43.1
+         llama3              53.0              48.0               80.1             1                   3.6
+         mistral             36.8              32.0               65.1             2                   8.5
+P3       gemma:2b            27.8              25.0               39.4             0                  36.2
+         llama3              53.3              48.0               80.5             1                   3.0
+         mistral             36.1              31.0               64.4             1                   5.1
+P4       gemma:2b            27.2              24.0               37.9             0                  47.5
+         llama3              53.4              49.0               80.5             1                   5.3
+         mistral             37.0              32.0               65.2             1                  12.4
+P5       gemma:2b            27.7              25.0               39.8             0                  29.9
+         llama3              52.2              45.0               80.0             3                   0.9
+         mistral             35.2              30.0               63.9             0                   1.3
+
+Referência: 35.6 palavras em média.
+(diz_que_falta_info: busca por expressões como 'the context does not mention'; contagem aproximada)
+
+==========================================================================================
+11. EFICIÊNCIA
+==========================================================================================
+
+Tempos em segundos (MEDIANA):
+                   tempo_retrieval_s  tempo_carga_s  tempo_leitura_s  tempo_geracao_s  tempo_ollama_s  tempo_total_s
+pipeline modelo                                                                                                     
+P1       gemma:2b             0.0000          0.003            0.011            0.283           0.304          0.304
+         llama3               0.0000          0.003            0.023            1.341           1.379          1.379
+         mistral              0.0000          0.003            0.022            1.192           1.232          1.232
+P2       gemma:2b             0.0087          0.004            0.086            0.236           0.354          0.363
+         llama3               0.0087          0.003            0.252            1.270           1.574          1.583
+         mistral              0.0087          0.003            0.313            0.990           1.378          1.386
+P3       gemma:2b             0.2223          0.009            0.087            0.244           0.364          0.575
+         llama3               0.2218          0.009            0.235            1.267           1.563          1.770
+         mistral              0.2220          0.010            0.308            0.970           1.361          1.570
+P4       gemma:2b             0.0077          0.003            0.086            0.234           0.352          0.360
+         llama3               0.0079          0.003            0.253            1.292           1.592          1.600
+         mistral              0.0079          0.003            0.313            1.002           1.390          1.398
+P5       gemma:2b             0.0002          0.003            0.081            0.248           0.359          0.360
+         llama3               0.0002          0.003            0.233            1.196           1.457          1.458
+         mistral              0.0002          0.003            0.303            0.954           1.310          1.310
+
+Tempos em segundos (MÉDIA):
+                   tempo_retrieval_s  tempo_carga_s  tempo_leitura_s  tempo_geracao_s  tempo_ollama_s  tempo_total_s
+pipeline modelo                                                                                                     
+P1       gemma:2b             0.0000         0.0033           0.0112           0.3081          0.3287         0.3287
+         llama3               0.0000         0.0046           0.0229           1.3730          1.4107         1.4108
+         mistral              0.0000         0.0045           0.0231           1.2352          1.2736         1.2736
+P2       gemma:2b             0.0088         0.0067           0.0883           0.2814          0.3944         0.4034
+         llama3               0.0089         0.0058           0.2528           1.4163          1.7252         1.7342
+         mistral              0.0089         0.0059           0.3215           1.1291          1.5208         1.5298
+P3       gemma:2b             0.2063         0.0094           0.0899           0.2895          0.4048         0.6112
+         llama3               0.2058         0.0094           0.2521           1.4229          1.7312         1.9371
+         mistral              0.2059         0.0097           0.3203           1.1164          1.5070         1.7131
+P4       gemma:2b             0.0079         0.0052           0.0889           0.2779          0.3917         0.3997
+         llama3               0.0080         0.0049           0.2546           1.4241          1.7350         1.7432
+         mistral              0.0080         0.0050           0.3234           1.1316          1.5255         1.5337
+P5       gemma:2b             0.0002         0.0042           0.0813           0.2923          0.3966         0.3969
+         llama3               0.0002         0.0047           0.2307           1.4143          1.6965         1.6968
+         mistral              0.0002         0.0052           0.2938           1.1049          1.4631         1.4634
+
+Busca (s), independente do modelo, todas as linhas:
+            count    mean     std     min     50%     95%     max
+pipeline                                                         
+P1        14157.0  0.0000  0.0000  0.0000  0.0000  0.0000  0.0000
+P2        14157.0  0.0088  0.0006  0.0079  0.0087  0.0099  0.0371
+P3        14157.0  0.2060  0.0254  0.0977  0.2221  0.2276  0.2652
+P4        14157.0  0.0080  0.0006  0.0067  0.0078  0.0091  0.0148
+P5        14157.0  0.0002  0.0001  0.0001  0.0002  0.0003  0.0008
+
+Tokens e velocidade:
+                   tokens_prompt_média  tokens_prompt_máx  tokens_resp_média  tokens_por_s_geracao  tokens_prompt_por_s_leitura  horas_total
+pipeline modelo                                                                                                                             
+P1       gemma:2b                 64.5                100               42.4                 137.6                       5746.0         0.43
+         llama3                   51.3                 87               79.8                  58.1                       2234.0         1.85
+         mistral                  54.3                 97               73.6                  59.6                       2356.0         1.67
+P2       gemma:2b                996.0               3046               38.3                 136.2                      11279.0         0.53
+         llama3                  962.3               3107               80.1                  56.6                       3807.0         2.27
+         mistral                1172.6               3616               65.1                  57.6                       3647.0         2.01
+P3       gemma:2b                991.6               3216               39.4                 136.0                      11032.0         0.80
+         llama3                  957.6               3448               80.5                  56.6                       3798.0         2.54
+         mistral                1167.6               3828               64.4                  57.7                       3645.0         2.25
+P4       gemma:2b               1002.5               3105               37.9                 136.3                      11274.0         0.52
+         llama3                  969.4               3107               80.5                  56.5                       3808.0         2.29
+         mistral                1180.3               3616               65.2                  57.6                       3650.0         2.01
+P5       gemma:2b                911.7               3984               39.8                 136.2                      11208.0         0.52
+         llama3                  877.4               3938               80.0                  56.6                       3803.0         2.22
+         mistral                1072.5               4063               63.9                  57.8                       3651.0         1.92
+
+Horas somadas (tempo_total_s) por pipeline: P1 3.95h, P2 4.81h, P3 5.59h, P4 4.82h, P5 4.66h
+Horas somadas, tudo: 23.83h (sem as recargas do modelo entre pipelines)
+P1: primeira resposta 2026-11-16 17:47:40 | última 2026-11-17 13:38:21
+P2: primeira resposta 2026-11-16 17:50:06 | última 2026-11-17 13:38:31
+P3: primeira resposta 2026-11-16 17:53:09 | última 2026-11-17 13:38:45
+P4: primeira resposta 2026-11-16 17:56:27 | última 2026-11-17 13:38:13
+P5: primeira resposta 2026-11-17 18:03:06 | última 2026-11-17 22:57:42
+
+==========================================================================================
+12. ARQUIVOS DE DIAGNÓSTICO JÁ SALVOS
+==========================================================================================
+
+--- resultados_v3\diagnostico_tempo.txt ---
+==============================================================================
+1. DECOMPOSIÇÃO DO TEMPO E TOKENS POR PIPELINE E MODELO (MEDIANAS)
+==============================================================================
+                   tempo_retrieval_s  tempo_carga_s  tempo_leitura_s  tempo_geracao_s  tempo_ollama_s  tempo_total_s  sobra_ollama_s  tokens_prompt  tokens_resposta
+pipeline modelo                                                                                                                                                     
+P1       gemma:2b             0.0000          0.003            0.011            0.283           0.304          0.304           0.007           64.0             39.0
+         llama3               0.0000          0.003            0.023            1.341           1.379          1.379           0.011           50.0             78.0
+         mistral              0.0000          0.003            0.022            1.192           1.232          1.232           0.011           53.0             71.0
+P2       gemma:2b             0.0087          0.004            0.086            0.236           0.354          0.363           0.018          972.0             32.0
+         llama3               0.0087          0.003            0.252            1.270           1.574          1.583           0.049          942.0             72.0
+         mistral              0.0087          0.003            0.313            0.990           1.378          1.386           0.063         1143.0             57.0
+P3       gemma:2b             0.2223          0.009            0.087            0.244           0.364          0.575           0.016          949.0             33.0
+         llama3               0.2218          0.009            0.235            1.267           1.563          1.770           0.046          921.0             72.0
+         mistral              0.2220          0.010            0.308            0.970           1.361          1.570           0.059         1119.0             56.0
+P4       gemma:2b             0.0077          0.003            0.086            0.234           0.352          0.360           0.020          974.0             32.0
+         llama3               0.0079          0.003            0.253            1.292           1.592          1.600           0.050          946.0             73.0
+         mistral              0.0079          0.003            0.313            1.002           1.390          1.398           0.064         1147.0             58.0
+
+sobra_ollama_s = tempo da chamada que não é carga, leitura nem geração (rede/overhead)
+
+==============================================================================
+2. TAMANHO MÉDIO DO TEXTO DOS 3 TRECHOS (caracteres) — independe de cache
+==============================================================================
+              P2      P3      P4
+modelo                          
+gemma:2b  3951.0  3987.0  3984.0
+llama3    3951.0  3987.0  3984.0
+mistral   3951.0  3987.0  3984.0
+
+==============================================================================
+3. P2 vs P4 PAREADOS (mesma pergunta, mesmo modelo)
+==============================================================================
+Pares: 14,157  |  mesmos 3 trechos (prompt idêntico): 73.2%
+
+--- TRECHOS DIFERENTES: 3,789 pares ---
+                   mediana_P2  mediana_P4  media_dif_P4-P2  %_P4_menor
+tokens_prompt       1032.0000   1048.0000          26.4759     44.8403
+tempo_leitura_s        0.2250      0.2270           0.0056     43.8902
+tempo_geracao_s        0.6790      0.7180           0.0079     47.2684
+tokens_resposta       46.0000     47.0000           0.0631     41.8580
+tempo_retrieval_s      0.0087      0.0078          -0.0009     88.2819
+tempo_total_s          1.0230      1.0930           0.0132     48.6672
+chars_trechos       3939.0000   3983.0000         123.5139     45.5265
+
+--- PROMPT IDÊNTICO (mesmos trechos): 10,368 pares ---
+                   mediana_P2  mediana_P4  media_dif_P4-P2  %_P4_menor
+tokens_prompt       1002.0000   1002.0000           0.0000      0.0000
+tempo_leitura_s        0.2160      0.2150          -0.0001     21.8846
+tempo_geracao_s        0.6975      0.6970           0.0002     28.1443
+tokens_resposta       49.0000     49.0000           0.0163      0.0772
+tempo_retrieval_s      0.0087      0.0078          -0.0009     87.7411
+tempo_total_s          1.0460      1.0460          -0.0007     55.9221
+chars_trechos       3890.5000   3890.5000           0.0000      0.0000
+
+==============================================================================
+4. COMPARTILHAMENTO DO 1º TRECHO COM O PIPELINE QUE RODA ANTES
+==============================================================================
+P4 começa com o mesmo trecho que o P3 (roda logo antes): 38.2%
+P3 começa com o mesmo trecho que o P2 (roda logo antes): 42.8%
+P2 roda depois do P1, que não tem trechos: compartilha só o início da instrução.
+
+P4 — mediana de tokens_prompt e tempo_leitura_s, conforme o 1º trecho é igual ao do P3:
+                   tokens_prompt_p4  tempo_leitura_s_p4
+modelo   mesmo_1o                                      
+gemma:2b False                975.0               0.087
+         True                 972.5               0.086
+llama3   False                949.0               0.253
+         True                 941.0               0.252
+mistral  False               1151.0               0.314
+         True                1142.5               0.313
+
+--- resultados_v3\conferencia.txt ---
+==============================================================================
+1. INTEGRIDADE DA V3
+==============================================================================
+
+P1: 14,157 linhas
+  llama3    linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 0 | maior prompt 87
+  mistral   linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 0 | maior prompt 97
+  gemma:2b  linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 1 | maior prompt 100
+
+P2: 14,157 linhas
+  llama3    linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 1 | maior prompt 3107
+  mistral   linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 2 | maior prompt 3616
+  gemma:2b  linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 0 | maior prompt 3046
+
+P3: 14,157 linhas
+  llama3    linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 1 | maior prompt 3448
+  mistral   linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 1 | maior prompt 3828
+  gemma:2b  linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 0 | maior prompt 3216
+
+P4: 14,157 linhas
+  llama3    linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 1 | maior prompt 3107
+  mistral   linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 1 | maior prompt 3616
+  gemma:2b  linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 0 | maior prompt 3105
+
+Arquivo de erros: não existe (nenhum erro)
+Resultado: tudo certo
+
+==============================================================================
+2. COMPARAÇÃO V2 x V3 (mesma pergunta, mesmo modelo)
+==============================================================================
+pipeline   modelo  pares  %_resposta_identica  meteor_v2  meteor_v3  cosseno_v2  cosseno_v3
+      P1 gemma:2b   4719                 97.7     0.2329     0.2332      0.6711      0.6712
+      P1   llama3   4719                 99.7     0.2922     0.2922      0.7316      0.7316
+      P1  mistral   4719                 98.7     0.2909     0.2910      0.7353      0.7354
+      P2 gemma:2b   4719                 85.4     0.2578     0.2577      0.6949      0.6947
+      P2   llama3   4719                 73.4     0.3222     0.3231      0.7363      0.7364
+      P2  mistral   4719                 76.3     0.3314     0.3317      0.7492      0.7496
+      P3 gemma:2b   4719                 84.1     0.2767     0.2766      0.7070      0.7068
+      P3   llama3   4719                 75.3     0.3415     0.3410      0.7519      0.7517
+      P3  mistral   4719                 77.9     0.3481     0.3483      0.7647      0.7645
+      P4 gemma:2b   4719                 86.5     0.2485     0.2489      0.6878      0.6883
+      P4   llama3   4719                 73.5     0.3112     0.3112      0.7241      0.7241
+      P4  mistral   4719                 76.2     0.3215     0.3216      0.7389      0.7390
+
+Respostas não idênticas vêm de pequenas diferenças numéricas de execução;
+o que importa é as médias e o ordenamento dos pipelines se manterem.
+
+--- resultados_v3\oraculo\teto_resumo.txt ---
+TETO EXTRATIVO (melhor frase dos 3 trechos do oráculo, por pergunta)
+  METEOR  médio: 0.4624   mediana: 0.4082
+  Cosseno médio: 0.7919   mediana: 0.8189
+  Perguntas sem frase (sem trecho correto): 1
+
+Para comparação, médias da v3 (média dos 3 modelos):
+  P1: METEOR 0.2722 | cosseno 0.7128
+  P2: METEOR 0.3042 | cosseno 0.7269
+  P3: METEOR 0.3219 | cosseno 0.7410
+  P4: METEOR 0.2939 | cosseno 0.7171
+
+--- resultados_v3\tempos_busca\resumo.txt ---
+Tempo por etapa da busca (ms), GPU para embedding e reranker, NumPy (CPU) para as buscas
+
+                     mean       50%       95%
+t_embedding_ms      6.431     6.340     7.453
+t_busca_p2_ms       2.545     2.536     2.666
+t_rerank_p3_ms    199.026   215.106   220.650
+t_rota_p4_ms        0.034     0.031     0.044
+t_busca_p4_ms       2.057     2.084     2.346
+n_comparados_p4  8394.431  8324.000  9959.000
+
+--- resultados_v3\ambiente\ollama_vram.csv ---
+  modelo  tamanho_carregado_gb  na_vram_gb  vram_gpu_antes_mb  vram_gpu_depois_mb
+  llama3                  5.02        5.02                612                5495
+ mistral                  4.96        4.96                570                5431
+gemma:2b                  1.87        1.87                564                2475
+
+--- resultados_v3\ambiente\revisoes_huggingface.csv ---
+                                  repo    tipo                                   commit      refs  tamanho_mb
+             ncbi/MedCPT-Cross-Encoder   model 75e855e5aaeda1e16da04a894207072d4b0db66a refs/pr/3       438.0
+             ncbi/MedCPT-Cross-Encoder   model 71caf65d4927987813984f54c284405a13fcca49      main       438.9
+sentence-transformers/all-MiniLM-L6-v2   model 1110a243fdf4706b3f48f1d95db1a4f5529b4d41      main        91.6
+  cross-encoder/ms-marco-MiniLM-L-6-v2   model 233902d25c440f23af6f7d6e94d2946bac0bee0a      main        91.8
+               enelpol/rag-mini-bioasq dataset 8a845907dc1cff31d42fa6f7bb9c6eef5f3ae6f6      main        36.6
+
+--- resultados_v3/ambiente/ambiente.txt (sem o nvidia-smi completo) ---
+===== python =====
+3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+
+===== sistema =====
+Windows-11-10.0.22631-SP0
+
+===== cpu =====
+
+
+Name                      : Intel(R) Core(TM) i9-10900F CPU @ 2.80GHz
+NumberOfCores             : 10
+NumberOfLogicalProcessors : 20
+MaxClockSpeed             : 2808
+
+
+
+
+
+===== ram =====
+
+Manufacturer PartNumber              Capacity Speed
+------------ ----------              -------- -----
+Kingston     KHX3000C16D4/16GX    17179869184  2400
+Kingston     KHX3000C16D4/16GX    17179869184  2400
+
+
+
+
+===== disco =====
+
+Model                          Size InterfaceType
+-----                          ---- -------------
+SanDisk SSD PLUS 480GB 480101368320 IDE          
+
+
+
+
+===== windows =====
+
+
+Caption     : Microsoft Windows 11 Pro
+Version     : 10.0.22631
+BuildNumber : 22631
+
+nvidia-smi:
+Wed Nov 18 17:35:08 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 621.24                 KMD Version: 621.24        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4060 Ti   WDDM  |   00000000:01:00.0  On |                  N/A |
+|  0%   52C    P8              8W /  165W |     623MiB /   8188MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|======================================================================================

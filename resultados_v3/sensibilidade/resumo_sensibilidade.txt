@@ -1,0 +1,343 @@
+
+====================================================================================================
+1. PAREAMENTO E INTEGRIDADE DOS REGISTROS
+====================================================================================================
+pipeline   modelo  linhas  ids_unicos  duplicadas  fora_do_dataset  faltando  meteor_nulo  cosseno_nulo  tempo_nulo
+      P1 gemma:2b    4719        4719           0                0         0            0             0           0
+      P1   llama3    4719        4719           0                0         0            0             0           0
+      P1  mistral    4719        4719           0                0         0            0             0           0
+      P2 gemma:2b    4719        4719           0                0         0            0             0           0
+      P2   llama3    4719        4719           0                0         0            0             0           0
+      P2  mistral    4719        4719           0                0         0            0             0           0
+      P3 gemma:2b    4719        4719           0                0         0            0             0           0
+      P3   llama3    4719        4719           0                0         0            0             0           0
+      P3  mistral    4719        4719           0                0         0            0             0           0
+      P4 gemma:2b    4719        4719           0                0         0            0             0           0
+      P4   llama3    4719        4719           0                0         0            0             0           0
+      P4  mistral    4719        4719           0                0         0            0             0           0
+
+Todos os pipelines e modelos têm exatamente as mesmas 4,719 perguntas: True
+
+====================================================================================================
+2. PRECISÃO NUMÉRICA DAS DIFERENÇAS
+====================================================================================================
+metrica   modelo     par  empate_exato_%  quase_empate_1e-6_%  quase_empate_1e-4_%  resposta_identica_%  identica_mas_nota_diferente  nota_igual_resposta_diferente
+ meteor gemma:2b P2 - P1           1.653                  0.0                0.085                0.318                            0                             63
+ meteor gemma:2b P3 - P1           1.356                  0.0                0.064                0.191                            0                             55
+ meteor gemma:2b P4 - P1           1.801                  0.0                0.085                0.381                            0                             67
+ meteor gemma:2b P3 - P2          29.604                  0.0                0.381               24.921                            0                            221
+ meteor gemma:2b P4 - P2          80.568                  0.0                0.127               78.894                            0                             79
+ meteor gemma:2b P3 - P4          27.103                  0.0                0.339               22.420                            0                            221
+ meteor   llama3 P2 - P1           0.424                  0.0                0.042                0.021                            0                             19
+ meteor   llama3 P3 - P1           0.509                  0.0                0.064                0.042                            0                             22
+ meteor   llama3 P4 - P1           0.487                  0.0                0.021                0.021                            0                             22
+ meteor   llama3 P3 - P2          14.367                  0.0                0.106               12.587                            0                             84
+ meteor   llama3 P4 - P2          74.995                  0.0                0.021               74.550                            0                             21
+ meteor   llama3 P3 - P4          12.524                  0.0                0.127               10.829                            0                             80
+ meteor  mistral P2 - P1           0.509                  0.0                0.021                0.042                            0                             22
+ meteor  mistral P3 - P1           0.424                  0.0                0.000                0.042                            0                             18
+ meteor  mistral P4 - P1           0.487                  0.0                0.021                0.042                            0                             21
+ meteor  mistral P3 - P2          18.224                  0.0                0.064               16.402                            0                             86
+ meteor  mistral P4 - P2          75.800                  0.0                0.000               75.249                            0                             26
+ meteor  mistral P3 - P4          16.423                  0.0                0.085               14.579                            0                             87
+cosseno gemma:2b P2 - P1           0.318                  0.0                0.127                0.318                            0                              0
+cosseno gemma:2b P3 - P1           0.233                  0.0                0.170                0.191                            0                              2
+cosseno gemma:2b P4 - P1           0.381                  0.0                0.127                0.381                            0                              0
+cosseno gemma:2b P3 - P2          25.387                  0.0                0.191               24.921                            0                             22
+cosseno gemma:2b P4 - P2          79.063                  0.0                0.085               78.894                            0                              8
+cosseno gemma:2b P3 - P4          22.886                  0.0                0.170               22.420                            0                             22
+cosseno   llama3 P2 - P1           0.064                  0.0                0.042                0.021                            0                              2
+cosseno   llama3 P3 - P1           0.064                  0.0                0.064                0.042                            0                              1
+cosseno   llama3 P4 - P1           0.042                  0.0                0.064                0.021                            0                              1
+cosseno   llama3 P3 - P2          13.032                  0.0                0.275               12.587                            0                             21
+cosseno   llama3 P4 - P2          74.613                  0.0                0.085               74.550                            0                              3
+cosseno   llama3 P3 - P4          11.231                  0.0                0.212               10.829                            0                             19
+cosseno  mistral P2 - P1           0.170                  0.0                0.127                0.042                            0                              6
+cosseno  mistral P3 - P1           0.148                  0.0                0.106                0.042                            0                              5
+cosseno  mistral P4 - P1           0.170                  0.0                0.148                0.042                            0                              6
+cosseno  mistral P3 - P2          16.953                  0.0                0.360               16.402                            0                             26
+cosseno  mistral P4 - P2          75.270                  0.0                0.085               75.249                            0                              1
+cosseno  mistral P3 - P4          15.088                  0.0                0.360               14.579                            0                             24
+
+Leitura: 'quase_empate' > 0 indicaria ruído numérico criando falsas vitórias; 'identica_mas_nota_diferente' > 0 indicaria métrica não determinística.
+
+====================================================================================================
+3. SIMETRIA DAS DIFERENÇAS PAREADAS
+====================================================================================================
+metrica   modelo     par  assimetria_todas  assimetria_sem_empates  bowley_sem_empates   media  mediana  (media-mediana)/dp
+ meteor gemma:2b P2 - P1            1.1991                  1.1821              0.1734  0.0245   0.0000              0.1565
+ meteor gemma:2b P3 - P1            1.2168                  1.1998              0.2387  0.0434   0.0091              0.2049
+ meteor gemma:2b P4 - P1            1.1264                  1.1110              0.1279  0.0157  -0.0033              0.1250
+ meteor gemma:2b P3 - P2            1.1385                  0.8125              0.3560  0.0189   0.0000              0.1473
+ meteor gemma:2b P4 - P2           -3.8140                 -1.1377             -0.6694 -0.0087   0.0000             -0.1250
+ meteor gemma:2b P3 - P4            1.4208                  1.0497              0.4540  0.0276   0.0000              0.2010
+ meteor   llama3 P2 - P1            0.8801                  0.8762              0.1385  0.0309   0.0046              0.1520
+ meteor   llama3 P3 - P1            0.8208                  0.8151              0.1831  0.0487   0.0191              0.1683
+ meteor   llama3 P4 - P1            0.8627                  0.8590              0.1318  0.0189  -0.0031              0.1301
+ meteor   llama3 P3 - P2            0.8347                  0.7131              0.1276  0.0178   0.0000              0.1356
+ meteor   llama3 P4 - P2           -2.7421                 -0.8470             -0.3010 -0.0120   0.0000             -0.1388
+ meteor   llama3 P3 - P4            1.1114                  0.9667              0.1975  0.0298   0.0005              0.2037
+ meteor  mistral P2 - P1            0.7547                  0.7495              0.1370  0.0406   0.0158              0.1430
+ meteor  mistral P3 - P1            0.7691                  0.7640              0.2301  0.0572   0.0240              0.1871
+ meteor  mistral P4 - P1            0.7173                  0.7131              0.1146  0.0305   0.0082              0.1301
+ meteor  mistral P3 - P2            0.7103                  0.5678              0.1143  0.0166   0.0000              0.1295
+ meteor  mistral P4 - P2           -2.7862                 -0.8986             -0.1813 -0.0101   0.0000             -0.1190
+ meteor  mistral P3 - P4            0.9342                  0.7611              0.1455  0.0267   0.0000              0.1910
+cosseno gemma:2b P2 - P1            1.0854                  1.0822              0.1177  0.0234   0.0104              0.0974
+cosseno gemma:2b P3 - P1            1.0212                  1.0185              0.1559  0.0356   0.0193              0.1172
+cosseno gemma:2b P4 - P1            1.0761                  1.0727              0.0670  0.0171   0.0069              0.0760
+cosseno gemma:2b P3 - P2            1.0386                  0.7878              0.2180  0.0121   0.0000              0.1334
+cosseno gemma:2b P4 - P2           -2.6280                 -0.6944             -0.5325 -0.0064   0.0000             -0.1112
+cosseno gemma:2b P3 - P4            1.0607                  0.7999              0.3450  0.0185   0.0000              0.1879
+cosseno   llama3 P2 - P1           -0.4231                 -0.4230             -0.0190  0.0048   0.0082             -0.0273
+cosseno   llama3 P3 - P1           -0.2886                 -0.2888              0.0496  0.0200   0.0179              0.0178
+cosseno   llama3 P4 - P1           -0.5040                 -0.5038             -0.0565 -0.0075   0.0013             -0.0683
+cosseno   llama3 P3 - P2            1.3677                  1.2114              0.1529  0.0152   0.0000              0.1748
+cosseno   llama3 P4 - P2           -2.6965                 -0.7165             -0.3739 -0.0123   0.0000             -0.1808
+cosseno   llama3 P3 - P4            1.5042                  1.3416              0.2601  0.0276   0.0014              0.2585
+cosseno  mistral P2 - P1           -0.3081                 -0.3085              0.0318  0.0141   0.0146             -0.0039
+cosseno  mistral P3 - P1            0.1208                  0.1196              0.0885  0.0291   0.0220              0.0616
+cosseno  mistral P4 - P1           -0.4665                 -0.4663              0.0127  0.0035   0.0077             -0.0334
+cosseno  mistral P3 - P2            1.7397                  1.5028              0.1881  0.0149   0.0000              0.1763
+cosseno  mistral P4 - P2           -3.0362                 -0.9303             -0.2972 -0.0106   0.0000             -0.1615
+cosseno  mistral P3 - P4            1.7869                  1.5499              0.2604  0.0255   0.0000              0.2630
+
+Leitura: |assimetria| < 0,5 e Bowley perto de 0 indicam diferenças aproximadamente simétricas. A simetria só é necessária para ler o Wilcoxon como diferença de medianas; a leitura pelo r ('qual pipeline vence mais vezes') não depende dela.
+
+====================================================================================================
+4. TESTE t PAREADO x WILCOXON  |  5. TRATAMENTO DOS EMPATES (wilcox, pratt, zsplit)
+====================================================================================================
+metrica   modelo     par  dif_media  dz_cohen  p_t_holm  r_wilcox  r_pratt  r_zsplit  p_wilcox_holm  p_pratt_holm  p_zsplit_holm
+ meteor gemma:2b P2 - P1     0.0245    0.1565    0.0000    0.0787   0.0760    0.0760         0.0000        0.0000         0.0000
+ meteor gemma:2b P3 - P1     0.0434    0.2593    0.0000    0.2219   0.2191    0.2191         0.0000        0.0000         0.0000
+ meteor gemma:2b P4 - P1     0.0157    0.1033    0.0000    0.0112   0.0088    0.0088         0.5099        0.6009         0.6009
+ meteor gemma:2b P3 - P2     0.0189    0.1473    0.0000    0.2003   0.1734    0.1582         0.0000        0.0000         0.0000
+ meteor gemma:2b P4 - P2    -0.0087   -0.1250    0.0000   -0.3740  -0.3273   -0.1148         0.0000        0.0000         0.0000
+ meteor gemma:2b P3 - P4     0.0276    0.2010    0.0000    0.2777   0.2507    0.2323         0.0000        0.0000         0.0000
+ meteor   llama3 P2 - P1     0.0309    0.1786    0.0000    0.1227   0.1220    0.1220         0.0000        0.0000         0.0000
+ meteor   llama3 P3 - P1     0.0487    0.2769    0.0000    0.2510   0.2498    0.2498         0.0000        0.0000         0.0000
+ meteor   llama3 P4 - P1     0.0189    0.1118    0.0000    0.0374   0.0368    0.0368         0.0793        0.0862         0.0862
+ meteor   llama3 P3 - P2     0.0178    0.1356    0.0000    0.1503   0.1389    0.1360         0.0000        0.0000         0.0000
+ meteor   llama3 P4 - P2    -0.0120   -0.1388    0.0000   -0.3040  -0.2062   -0.0902         0.0000        0.0000         0.0000
+ meteor   llama3 P3 - P4     0.0298    0.2072    0.0000    0.2301   0.2127    0.2094         0.0000        0.0000         0.0000
+ meteor  mistral P2 - P1     0.0406    0.2339    0.0000    0.2089   0.2080    0.2080         0.0000        0.0000         0.0000
+ meteor  mistral P3 - P1     0.0572    0.3222    0.0000    0.3040   0.3029    0.3029         0.0000        0.0000         0.0000
+ meteor  mistral P4 - P1     0.0305    0.1778    0.0000    0.1417   0.1410    0.1410         0.0000        0.0000         0.0000
+ meteor  mistral P3 - P2     0.0166    0.1294    0.0000    0.1371   0.1216    0.1176         0.0000        0.0000         0.0000
+ meteor  mistral P4 - P2    -0.0101   -0.1190    0.0000   -0.2404  -0.1630   -0.0693         0.0000        0.0000         0.0001
+ meteor  mistral P3 - P4     0.0267    0.1909    0.0000    0.2010   0.1800    0.1752         0.0000        0.0000         0.0000
+cosseno gemma:2b P2 - P1     0.0234    0.1750    0.0000    0.1776   0.1772    0.1772         0.0000        0.0000         0.0000
+cosseno gemma:2b P3 - P1     0.0356    0.2560    0.0000    0.2799   0.2795    0.2795         0.0000        0.0000         0.0000
+cosseno gemma:2b P4 - P1     0.0171    0.1277    0.0000    0.1183   0.1180    0.1180         0.0000        0.0000         0.0000
+cosseno gemma:2b P3 - P2     0.0121    0.1334    0.0000    0.1492   0.1252    0.1172         0.0000        0.0000         0.0000
+cosseno gemma:2b P4 - P2    -0.0064   -0.1112    0.0000   -0.2360  -0.1349   -0.0506         0.0000        0.0001         0.0053
+cosseno gemma:2b P3 - P4     0.0185    0.1879    0.0000    0.2092   0.1750    0.1658         0.0000        0.0000         0.0000
+cosseno   llama3 P2 - P1     0.0048    0.0385    0.0163    0.0827   0.0827    0.0827         0.0000        0.0000         0.0000
+cosseno   llama3 P3 - P1     0.0200    0.1663    0.0000    0.2285   0.2284    0.2284         0.0000        0.0000         0.0000
+cosseno   llama3 P4 - P1    -0.0075   -0.0582    0.0002   -0.0223  -0.0223   -0.0223         0.3676        0.3685         0.3685
+cosseno   llama3 P3 - P2     0.0152    0.1748    0.0000    0.1694   0.1531    0.1505         0.0000        0.0000         0.0000
+cosseno   llama3 P4 - P2    -0.0123   -0.1807    0.0000   -0.4070  -0.3117   -0.1382         0.0000        0.0000         0.0000
+cosseno   llama3 P3 - P4     0.0276    0.2723    0.0000    0.2741   0.2512    0.2480         0.0000        0.0000         0.0000
+cosseno  mistral P2 - P1     0.0141    0.1181    0.0000    0.1801   0.1799    0.1799         0.0000        0.0000         0.0000
+cosseno  mistral P3 - P1     0.0291    0.2534    0.0000    0.3078   0.3076    0.3076         0.0000        0.0000         0.0000
+cosseno  mistral P4 - P1     0.0035    0.0283    0.0523    0.0862   0.0862    0.0862         0.0000        0.0000         0.0000
+cosseno  mistral P3 - P2     0.0149    0.1763    0.0000    0.1664   0.1471    0.1429         0.0000        0.0000         0.0000
+cosseno  mistral P4 - P2    -0.0106   -0.1615    0.0000   -0.3642  -0.2612   -0.1132         0.0000        0.0000         0.0000
+cosseno  mistral P3 - P4     0.0255    0.2630    0.0000    0.2686   0.2415    0.2360         0.0000        0.0000         0.0000
+
+Conclusão 'A > B' (significativo após Holm e na direção positiva), por método:
+metrica   modelo     par  sup_t  sup_wilcox  sup_pratt  sup_zsplit
+ meteor gemma:2b P2 - P1   True        True       True        True
+ meteor gemma:2b P3 - P1   True        True       True        True
+ meteor gemma:2b P4 - P1   True       False      False       False
+ meteor gemma:2b P3 - P2   True        True       True        True
+ meteor gemma:2b P4 - P2  False       False      False       False
+ meteor gemma:2b P3 - P4   True        True       True        True
+ meteor   llama3 P2 - P1   True        True       True        True
+ meteor   llama3 P3 - P1   True        True       True        True
+ meteor   llama3 P4 - P1   True       False      False       False
+ meteor   llama3 P3 - P2   True        True       True        True
+ meteor   llama3 P4 - P2  False       False      False       False
+ meteor   llama3 P3 - P4   True        True       True        True
+ meteor  mistral P2 - P1   True        True       True        True
+ meteor  mistral P3 - P1   True        True       True        True
+ meteor  mistral P4 - P1   True        True       True        True
+ meteor  mistral P3 - P2   True        True       True        True
+ meteor  mistral P4 - P2  False       False      False       False
+ meteor  mistral P3 - P4   True        True       True        True
+cosseno gemma:2b P2 - P1   True        True       True        True
+cosseno gemma:2b P3 - P1   True        True       True        True
+cosseno gemma:2b P4 - P1   True        True       True        True
+cosseno gemma:2b P3 - P2   True        True       True        True
+cosseno gemma:2b P4 - P2  False       False      False       False
+cosseno gemma:2b P3 - P4   True        True       True        True
+cosseno   llama3 P2 - P1   True        True       True        True
+cosseno   llama3 P3 - P1   True        True       True        True
+cosseno   llama3 P4 - P1  False       False      False       False
+cosseno   llama3 P3 - P2   True        True       True        True
+cosseno   llama3 P4 - P2  False       False      False       False
+cosseno   llama3 P3 - P4   True        True       True        True
+cosseno  mistral P2 - P1   True        True       True        True
+cosseno  mistral P3 - P1   True        True       True        True
+cosseno  mistral P4 - P1  False        True       True        True
+cosseno  mistral P3 - P2   True        True       True        True
+cosseno  mistral P4 - P2  False       False      False       False
+cosseno  mistral P3 - P4   True        True       True        True
+
+Comparações em que o teste t e o Wilcoxon (zsplit) chegam a conclusões diferentes: 3
+metrica   modelo     par  dif_media  p_t_holm  r_zsplit  p_zsplit_holm
+ meteor gemma:2b P4 - P1     0.0157    0.0000    0.0088         0.6009
+ meteor   llama3 P4 - P1     0.0189    0.0000    0.0368         0.0862
+cosseno  mistral P4 - P1     0.0035    0.0523    0.0862         0.0000
+Comparações em que wilcox difere do zsplit na conclusão: 0
+Comparações em que pratt difere do zsplit na conclusão: 0
+
+====================================================================================================
+6. HOLM: FAMÍLIA ÚNICA DOS 45 TESTES x FAMÍLIAS SEPARADAS
+====================================================================================================
+Testes: 45 | significativos (famílias): 42 | significativos (família única): 42 | mudam: 0
+
+Testes perto do limite (p ajustado entre 0,001 e 0,2), nas duas correções:
+  familia variavel   modelo     par      p  p_holm_familia  p_holm_unico
+qualidade   meteor   llama3 P4 - P1 0.0287          0.0862        0.0862
+qualidade  cosseno gemma:2b P4 - P2 0.0013          0.0053        0.0053
+
+====================================================================================================
+7. EQUIVALÊNCIA P4 x P2: MARGENS (0,05 | 0,10 | 0,15) x IC 90% E 95%
+====================================================================================================
+metrica   modelo       r  IC  ic_inf  ic_sup  equivalente_±0.05  equivalente_±0.10  equivalente_±0.15
+ meteor gemma:2b -0.1148 90% -0.1332 -0.0964              False              False               True
+ meteor gemma:2b -0.1148 95% -0.1370 -0.0922              False              False               True
+ meteor   llama3 -0.0902 90% -0.1117 -0.0703              False              False               True
+ meteor   llama3 -0.0902 95% -0.1158 -0.0670              False              False               True
+ meteor  mistral -0.0693 90% -0.0888 -0.0487              False               True               True
+ meteor  mistral -0.0693 95% -0.0934 -0.0444              False               True               True
+cosseno gemma:2b -0.0506 90% -0.0699 -0.0313              False               True               True
+cosseno gemma:2b -0.0506 95% -0.0732 -0.0277              False               True               True
+cosseno   llama3 -0.1382 90% -0.1597 -0.1181              False              False              False
+cosseno   llama3 -0.1382 95% -0.1632 -0.1147              False              False              False
+cosseno  mistral -0.1132 90% -0.1333 -0.0931              False              False               True
+cosseno  mistral -0.1132 95% -0.1378 -0.0895              False              False               True
+
+Casos equivalentes (de 6), por margem e nível do IC:
+     equivalente_±0.05  equivalente_±0.10  equivalente_±0.15
+IC                                                          
+90%                  0                  2                  5
+95%                  0                  2                  5
+Obs.: o teste TOST usual a 5% corresponde ao IC de 90%; o IC de 95% é mais conservador.
+
+====================================================================================================
+8. COMPARTILHAMENTO DE TRECHOS RELEVANTES ENTRE PERGUNTAS
+====================================================================================================
+perguntas                           4719.00
+grupos                              3655.00
+perguntas_isoladas_%                  67.13
+perguntas_que_compartilham_%          32.87
+maior_grupo                           97.00
+maior_grupo_%                          2.06
+trechos_relevantes_distintos       40181.00
+trechos_em_mais_de_1_pergunta_%        5.13
+perguntas_repetidas_(texto_igual)      0.00
+
+Tamanho dos grupos (nº de perguntas por grupo):
+count
+1     3168
+2      321
+3       82
+4       38
+5       14
+6        7
+7        5
+8        6
+9        2
+10       2
+11       1
+12       2
+14       1
+15       1
+18       1
+19       1
+38       1
+42       1
+97       1
+
+====================================================================================================
+9. BOOTSTRAP POR GRUPOS DE PERGUNTAS x BOOTSTRAP SIMPLES
+====================================================================================================
+metrica   modelo     par      r     r_ic_simples      r_ic_grupos  largura_r_grupos/simples   media_ic_simples    media_ic_grupos  zero_fora_do_ic_grupos P4≈P2_±0,10_grupos
+ meteor gemma:2b P2 - P1  0.076 [+0.041; +0.109] [+0.043; +0.109]                     0.967 [+0.0198; +0.0289] [+0.0201; +0.0288]                    True               None
+ meteor gemma:2b P3 - P1  0.219 [+0.187; +0.251] [+0.189; +0.250]                     0.953 [+0.0386; +0.0480] [+0.0387; +0.0482]                    True               None
+ meteor gemma:2b P4 - P1  0.009 [-0.025; +0.042] [-0.025; +0.042]                     0.999 [+0.0115; +0.0203] [+0.0112; +0.0199]                   False               None
+ meteor gemma:2b P3 - P2  0.158 [+0.125; +0.191] [+0.127; +0.189]                     0.952 [+0.0152; +0.0226] [+0.0153; +0.0227]                    True               None
+ meteor gemma:2b P4 - P2 -0.115 [-0.136; -0.094] [-0.138; -0.093]                     1.097 [-0.0106; -0.0068] [-0.0108; -0.0069]                    True              False
+ meteor gemma:2b P3 - P4  0.232 [+0.200; +0.263] [+0.200; +0.263]                     1.004 [+0.0236; +0.0315] [+0.0237; +0.0317]                    True               None
+ meteor   llama3 P2 - P1  0.122 [+0.088; +0.155] [+0.088; +0.156]                     1.018 [+0.0259; +0.0358] [+0.0256; +0.0364]                    True               None
+ meteor   llama3 P3 - P1  0.250 [+0.219; +0.281] [+0.216; +0.282]                     1.064 [+0.0440; +0.0538] [+0.0428; +0.0542]                    True               None
+ meteor   llama3 P4 - P1  0.037 [+0.005; +0.072] [+0.003; +0.072]                     1.018 [+0.0144; +0.0240] [+0.0138; +0.0242]                    True               None
+ meteor   llama3 P3 - P2  0.136 [+0.105; +0.168] [+0.103; +0.169]                     1.048 [+0.0142; +0.0214] [+0.0141; +0.0218]                    True               None
+ meteor   llama3 P4 - P2 -0.090 [-0.115; -0.065] [-0.114; -0.064]                     1.004 [-0.0146; -0.0096] [-0.0145; -0.0094]                    True              False
+ meteor   llama3 P3 - P4  0.209 [+0.177; +0.242] [+0.177; +0.243]                     1.019 [+0.0257; +0.0339] [+0.0254; +0.0341]                    True               None
+ meteor  mistral P2 - P1  0.208 [+0.177; +0.239] [+0.173; +0.243]                     1.146 [+0.0359; +0.0458] [+0.0352; +0.0461]                    True               None
+ meteor  mistral P3 - P1  0.303 [+0.272; +0.334] [+0.269; +0.336]                     1.079 [+0.0523; +0.0625] [+0.0517; +0.0627]                    True               None
+ meteor  mistral P4 - P1  0.141 [+0.108; +0.175] [+0.106; +0.177]                     1.066 [+0.0256; +0.0357] [+0.0253; +0.0360]                    True               None
+ meteor  mistral P3 - P2  0.118 [+0.086; +0.150] [+0.086; +0.149]                     0.992 [+0.0129; +0.0201] [+0.0130; +0.0204]                    True               None
+ meteor  mistral P4 - P2 -0.069 [-0.095; -0.046] [-0.093; -0.045]                     0.973 [-0.0125; -0.0078] [-0.0125; -0.0075]                    True               True
+ meteor  mistral P3 - P4  0.175 [+0.143; +0.207] [+0.142; +0.209]                     1.050 [+0.0226; +0.0307] [+0.0225; +0.0308]                    True               None
+cosseno gemma:2b P2 - P1  0.177 [+0.144; +0.210] [+0.144; +0.211]                     1.015 [+0.0197; +0.0275] [+0.0195; +0.0274]                    True               None
+cosseno gemma:2b P3 - P1  0.280 [+0.246; +0.311] [+0.246; +0.312]                     1.011 [+0.0316; +0.0396] [+0.0314; +0.0397]                    True               None
+cosseno gemma:2b P4 - P1  0.118 [+0.084; +0.149] [+0.083; +0.152]                     1.076 [+0.0131; +0.0208] [+0.0130; +0.0211]                    True               None
+cosseno gemma:2b P3 - P2  0.117 [+0.085; +0.149] [+0.085; +0.148]                     0.975 [+0.0096; +0.0147] [+0.0096; +0.0146]                    True               None
+cosseno gemma:2b P4 - P2 -0.051 [-0.074; -0.027] [-0.074; -0.027]                     1.005 [-0.0080; -0.0048] [-0.0080; -0.0048]                    True               True
+cosseno gemma:2b P3 - P4  0.166 [+0.133; +0.195] [+0.134; +0.197]                     1.019 [+0.0157; +0.0213] [+0.0158; +0.0214]                    True               None
+cosseno   llama3 P2 - P1  0.083 [+0.051; +0.116] [+0.047; +0.117]                     1.054 [+0.0013; +0.0084] [+0.0012; +0.0085]                    True               None
+cosseno   llama3 P3 - P1  0.228 [+0.195; +0.260] [+0.194; +0.263]                     1.053 [+0.0165; +0.0236] [+0.0163; +0.0239]                    True               None
+cosseno   llama3 P4 - P1 -0.022 [-0.056; +0.011] [-0.057; +0.012]                     1.035 [-0.0112; -0.0039] [-0.0114; -0.0037]                   False               None
+cosseno   llama3 P3 - P2  0.150 [+0.118; +0.182] [+0.118; +0.182]                     0.999 [+0.0127; +0.0177] [+0.0127; +0.0177]                    True               None
+cosseno   llama3 P4 - P2 -0.138 [-0.163; -0.113] [-0.164; -0.113]                     1.033 [-0.0142; -0.0104] [-0.0144; -0.0103]                    True              False
+cosseno   llama3 P3 - P4  0.248 [+0.216; +0.280] [+0.216; +0.279]                     0.986 [+0.0248; +0.0305] [+0.0246; +0.0305]                    True               None
+cosseno  mistral P2 - P1  0.180 [+0.149; +0.213] [+0.146; +0.215]                     1.069 [+0.0107; +0.0175] [+0.0107; +0.0177]                    True               None
+cosseno  mistral P3 - P1  0.308 [+0.277; +0.338] [+0.276; +0.341]                     1.063 [+0.0258; +0.0323] [+0.0256; +0.0327]                    True               None
+cosseno  mistral P4 - P1  0.086 [+0.052; +0.118] [+0.052; +0.122]                     1.054 [-0.0003; +0.0071] [-0.0002; +0.0075]                    True               None
+cosseno  mistral P3 - P2  0.143 [+0.111; +0.174] [+0.111; +0.176]                     1.031 [+0.0125; +0.0172] [+0.0125; +0.0174]                    True               None
+cosseno  mistral P4 - P2 -0.113 [-0.137; -0.089] [-0.139; -0.089]                     1.034 [-0.0126; -0.0088] [-0.0125; -0.0087]                    True              False
+cosseno  mistral P3 - P4  0.236 [+0.206; +0.267] [+0.204; +0.267]                     1.032 [+0.0229; +0.0284] [+0.0229; +0.0286]                    True               None
+
+Razão média das larguras (grupos / simples): 1.028 (perto de 1 = a dependência entre perguntas quase não afeta a incerteza)
+
+====================================================================================================
+10. ESTABILIDADE DA ESCOLHA DO P4 (K e nº de grupos) EM DIVISÕES DAS PERGUNTAS
+====================================================================================================
+Conferência com o 03b (dados completos): P2 acerto@3 = 74.1%
+ K  n_grupos  acerto@3_%  espaco_%
+ 5         1        61.5      20.6
+ 5         2        70.2      41.1
+ 5         3        72.7      60.5
+10         1        58.0      10.6
+10         2        66.9      21.1
+10         3        70.2      31.4
+15         1        56.1       6.9
+15         2        64.6      14.0
+15         3        68.4      20.9
+20         1        54.7       5.6
+20         2        63.5      11.1
+20         3        67.0      16.5
+30         1        53.3       3.7
+30         2        61.5       7.4
+30         3        65.0      11.1
+40         1        51.4       2.8
+40         2        60.1       5.7
+40         3        63.4       8.5
+50         1        51.2       2.4
+50         2        59.4       4.8
+50         3        63.1       7.1
+
+Regra: maior acerto@3 entre as configurações com espaço médio <= 25%. Com todas as perguntas, a regra escolhe K=15, 3 grupo(s).
+
+200 divisões aleatórias em metades (escolhe na metade A, avalia na B):
+ K  n_grupos  vezes     %
+15         3    200 100.0
+
+Otimismo (acerto na metade que escolheu - na metade que não viu): média +0.00 p.p. | IC 95% [-2.78; +2.91]
+Acerto na metade não vista: configuração escolhida 68.36% | K=15 com 3 grupos 68.36%
+
+Divisão oficial do dataset (treino 4,012 | teste 707): treino escolhe K=15, 3 grupo(s) | acerto no treino 68.1% | no teste 69.9% | K=15 com 3 grupos no teste 69.9%

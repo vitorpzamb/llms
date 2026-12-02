@@ -1,0 +1,28 @@
+\begin{table}[htb]
+\centering
+\caption{Tokens e tempo médio por etapa, por pipeline e modelo}
+\label{tab:tempo}
+\small
+\begin{tabular}{llcccccc}
+\hline
+ & & \multicolumn{2}{c}{Tokens} & \multicolumn{4}{c}{Tempo médio (s)} \\
+Modelo & Pipeline & Prompt & Resposta & Busca & Leitura & Geração & Total \\
+\hline
+\multirow{4}{*}{gemma:2b} & P1 & 64 & 42 & 0,000 & 0,011 & 0,308 & 0,329 \\
+ & P2 & 996 & 38 & 0,009 & 0,088 & 0,281 & 0,403 \\
+ & P3 & 992 & 39 & 0,206 & 0,090 & 0,289 & 0,611 \\
+ & P4 & 1.002 & 38 & 0,008 & 0,089 & 0,278 & 0,400 \\
+\hline
+\multirow{4}{*}{llama3} & P1 & 51 & 80 & 0,000 & 0,023 & 1,373 & 1,411 \\
+ & P2 & 962 & 80 & 0,009 & 0,253 & 1,416 & 1,734 \\
+ & P3 & 958 & 80 & 0,206 & 0,252 & 1,423 & 1,937 \\
+ & P4 & 969 & 81 & 0,008 & 0,255 & 1,424 & 1,743 \\
+\hline
+\multirow{4}{*}{mistral} & P1 & 54 & 74 & 0,000 & 0,023 & 1,235 & 1,274 \\
+ & P2 & 1.173 & 65 & 0,009 & 0,322 & 1,129 & 1,530 \\
+ & P3 & 1.168 & 64 & 0,206 & 0,320 & 1,116 & 1,713 \\
+ & P4 & 1.180 & 65 & 0,008 & 0,323 & 1,132 & 1,534 \\
+\hline
+\end{tabular}
+\legend{Nota: médias de 4.719 perguntas. O total inclui, além das etapas mostradas, a carga do modelo e custos de comunicação e processamento interno do Ollama (de 9 a 71 ms em média). No P3, a busca inclui o reranqueamento.\\ Fonte: O autor (2026).}
+\end{table}

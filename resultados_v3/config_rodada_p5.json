@@ -1,0 +1,23 @@
+{
+  "inicio": "2026-11-17 18:08:22",
+  "pipeline": "P5 (oráculo)",
+  "modelos": [
+    "llama3",
+    "mistral",
+    "gemma:2b"
+  ],
+  "digests_ollama": {
+    "gemma:2b": "b50d6c999e59",
+    "mistral:latest": "6577803aa9a0",
+    "llama3:latest": "365c0bd3c000"
+  },
+  "versao_ollama": "0.40.16",
+  "opcoes_llm": {
+    "temperature": 0,
+    "num_predict": 512,
+    "num_ctx": 4096
+  },
+  "bloco": 100,
+  "controle_cache": "modelo descarregado ao fim de cada bloco",
+  "trechos": "até 3 trechos corretos do gabarito, os mais parecidos com a pergunta"
+}

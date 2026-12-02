@@ -1,0 +1,46 @@
+==============================================================================
+1. INTEGRIDADE DA V3
+==============================================================================
+
+P1: 14,157 linhas
+  llama3    linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 0 | maior prompt 87
+  mistral   linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 0 | maior prompt 97
+  gemma:2b  linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 1 | maior prompt 100
+
+P2: 14,157 linhas
+  llama3    linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 1 | maior prompt 3107
+  mistral   linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 2 | maior prompt 3616
+  gemma:2b  linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 0 | maior prompt 3046
+
+P3: 14,157 linhas
+  llama3    linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 1 | maior prompt 3448
+  mistral   linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 1 | maior prompt 3828
+  gemma:2b  linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 0 | maior prompt 3216
+
+P4: 14,157 linhas
+  llama3    linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 1 | maior prompt 3107
+  mistral   linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 1 | maior prompt 3616
+  gemma:2b  linhas  4719 | faltando 0 | duplicadas 0 | vazias 0 | cortadas (>= 512) 0 | maior prompt 3105
+
+Arquivo de erros: não existe (nenhum erro)
+Resultado: tudo certo
+
+==============================================================================
+2. COMPARAÇÃO V2 x V3 (mesma pergunta, mesmo modelo)
+==============================================================================
+pipeline   modelo  pares  %_resposta_identica  meteor_v2  meteor_v3  cosseno_v2  cosseno_v3
+      P1 gemma:2b   4719                 97.7     0.2329     0.2332      0.6711      0.6712
+      P1   llama3   4719                 99.7     0.2922     0.2922      0.7316      0.7316
+      P1  mistral   4719                 98.7     0.2909     0.2910      0.7353      0.7354
+      P2 gemma:2b   4719                 85.4     0.2578     0.2577      0.6949      0.6947
+      P2   llama3   4719                 73.4     0.3222     0.3231      0.7363      0.7364
+      P2  mistral   4719                 76.3     0.3314     0.3317      0.7492      0.7496
+      P3 gemma:2b   4719                 84.1     0.2767     0.2766      0.7070      0.7068
+      P3   llama3   4719                 75.3     0.3415     0.3410      0.7519      0.7517
+      P3  mistral   4719                 77.9     0.3481     0.3483      0.7647      0.7645
+      P4 gemma:2b   4719                 86.5     0.2485     0.2489      0.6878      0.6883
+      P4   llama3   4719                 73.5     0.3112     0.3112      0.7241      0.7241
+      P4  mistral   4719                 76.2     0.3215     0.3216      0.7389      0.7390
+
+Respostas não idênticas vêm de pequenas diferenças numéricas de execução;
+o que importa é as médias e o ordenamento dos pipelines se manterem.

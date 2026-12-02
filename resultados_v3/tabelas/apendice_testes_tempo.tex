@@ -1,0 +1,25 @@
+\begin{table}[htb]
+\centering
+\caption{Testes de Wilcoxon pareados: tempo (H3, H4 e complemento do tempo total)}
+\label{tab:apendice_tempo}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc}
+\hline
+Modelo & Par (A $-$ B) & Dif. média (s) [IC 95\%] & $r$ [IC 95\%] & A / empate / B (\%) & $r$ sem empates & $p$ (Holm) \\
+\hline
+\multirow{3}{*}{gemma:2b} & P4 $-$ P2 (recuperação) & -0,0009 [-0,0010; -0,0009] & -0,947 [-0,955; -0,939] & 10,9 / 1,4 / 87,8 & -0,952 & $<$ 0,001 \\
+ & P3 $-$ P4 (recuperação) & 0,1984 [0,1977; 0,1991] & 1,000 [1,000; 1,000] & 100,0 / 0,0 / 0,0 & 1,000 & $<$ 0,001 \\
+ & P3 $-$ P4 (total) & 0,2115 [0,2074; 0,2157] & 0,963 [0,955; 0,971] & 95,6 / 0,0 / 4,4 & 0,963 & $<$ 0,001 \\
+\hline
+\multirow{3}{*}{llama3} & P4 $-$ P2 (recuperação) & -0,0008 [-0,0009; -0,0008] & -0,897 [-0,909; -0,884] & 11,4 / 1,4 / 87,1 & -0,901 & $<$ 0,001 \\
+ & P3 $-$ P4 (recuperação) & 0,1977 [0,1970; 0,1984] & 1,000 [1,000; 1,000] & 100,0 / 0,0 / 0,0 & 1,000 & $<$ 0,001 \\
+ & P3 $-$ P4 (total) & 0,1939 [0,1718; 0,2152] & 0,380 [0,348; 0,409] & 69,8 / 0,0 / 30,2 & 0,380 & $<$ 0,001 \\
+\hline
+\multirow{3}{*}{mistral} & P4 $-$ P2 (recuperação) & -0,0008 [-0,0009; -0,0008] & -0,912 [-0,923; -0,901] & 10,0 / 1,3 / 88,7 & -0,915 & $<$ 0,001 \\
+ & P3 $-$ P4 (recuperação) & 0,1979 [0,1972; 0,1986] & 1,000 [1,000; 1,000] & 100,0 / 0,0 / 0,0 & 1,000 & $<$ 0,001 \\
+ & P3 $-$ P4 (total) & 0,1794 [0,1623; 0,1977] & 0,416 [0,389; 0,448] & 71,6 / 0,0 / 28,3 & 0,416 & $<$ 0,001 \\
+\hline
+\end{tabular}}
+\legend{Nota: teste de Wilcoxon pareado bilateral, empates divididos entre as duas direções; $r$ = correlação rank-bisserial; IC 95\% por bootstrap (2.000 reamostragens); n = 4.719 perguntas por comparação.\\ Fonte: O autor (2026).}
+\end{table}

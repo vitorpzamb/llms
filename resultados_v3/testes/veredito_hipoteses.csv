@@ -1,0 +1,7 @@
+metrica,modelo,H1_P2>P1,H1_P3>P1,H1_P4>P1,H1,H2_P3>P2,H3_P4>P1,H3_P4≈P2,H3_busca_P4<P2,H3,H4_P3>P4,H4_busca_P3>P4,H4
+meteor,gemma:2b,True,True,False,False,True,False,False,True,False,True,True,True
+meteor,llama3,True,True,False,False,True,False,False,True,False,True,True,True
+meteor,mistral,True,True,True,True,True,True,True,True,True,True,True,True
+cosseno,gemma:2b,True,True,True,True,True,True,True,True,True,True,True,True
+cosseno,llama3,True,True,False,False,True,False,False,True,False,True,True,True
+cosseno,mistral,True,True,True,True,True,True,False,True,False,True,True,True

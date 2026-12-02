@@ -1,0 +1,36 @@
+{
+  "inicio": "2026-11-16 17:47:26",
+  "modelos": [
+    "llama3",
+    "mistral",
+    "gemma:2b"
+  ],
+  "digests_ollama": {
+    "gemma:2b": "b50d6c999e59",
+    "mistral:latest": "6577803aa9a0",
+    "llama3:latest": "365c0bd3c000"
+  },
+  "versao_ollama": "0.40.16",
+  "opcoes_llm": {
+    "temperature": 0,
+    "num_predict": 512,
+    "num_ctx": 4096
+  },
+  "top_k": 3,
+  "pool_p3": 20,
+  "bloco": 100,
+  "controle_cache": "modelo descarregado ao fim de cada pipeline em cada bloco",
+  "k_clusters": 15,
+  "n_clusters_p4": 3,
+  "modelo_embedding": "all-MiniLM-L6-v2",
+  "reranker": "ncbi/MedCPT-Cross-Encoder",
+  "n_perguntas": 4719,
+  "n_trechos": 40181,
+  "versoes": {
+    "torch": "2.15.0+cu134",
+    "transformers": "5.22.2",
+    "sentence_transformers": "6.3.0",
+    "chromadb": "1.5.9",
+    "nltk": "3.10.4"
+  }
+}

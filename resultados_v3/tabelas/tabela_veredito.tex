@@ -1,0 +1,29 @@
+\begin{table}[htb]
+\centering
+\caption{Resultado dos testes por hipótese, modelo e métrica}
+\label{tab:veredito}
+\small
+\begin{tabular}{l|cc|cc|cc}
+\hline
+Condição & \multicolumn{2}{c|}{gemma:2b} & \multicolumn{2}{c|}{llama3} & \multicolumn{2}{c}{mistral} \\
+ & METEOR & Cosseno & METEOR & Cosseno & METEOR & Cosseno \\
+\hline
+H1: P2 $>$ P1 & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+H1: P3 $>$ P1 & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+H1: P4 $>$ P1 & $\times$ & $\checkmark$ & $\times$ & $\times$ & $\checkmark$ & $\checkmark$ \\
+\textbf{H1 (todas as condições)} & $\times$ & $\checkmark$ & $\times$ & $\times$ & $\checkmark$ & $\checkmark$ \\
+\hline
+H2: P3 $>$ P2 & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+\hline
+H3: P4 $>$ P1 & $\times$ & $\checkmark$ & $\times$ & $\times$ & $\checkmark$ & $\checkmark$ \\
+H3: P4 $\approx$ P2 & $\times$ & $\checkmark$ & $\times$ & $\times$ & $\checkmark$ & $\times$ \\
+H3: busca P4 mais rápida que P2 & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+\textbf{H3 (todas as condições)} & $\times$ & $\checkmark$ & $\times$ & $\times$ & $\checkmark$ & $\times$ \\
+\hline
+H4: P3 $>$ P4 & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+H4: busca P3 mais lenta que P4 & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+\textbf{H4 (todas as condições)} & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+\hline
+\end{tabular}
+\legend{Nota: $\checkmark$ = condição atendida; $\times$ = não atendida. ``A $>$ B'': teste de Wilcoxon significativo após correção de Holm ($\alpha$ = 5\%) e $r > 0$. ``$\approx$'': IC 95\% do $r$ inteiramente entre $-0{,}1$ e $0{,}1$. As condições de tempo usam o tempo de recuperação.\\ Fonte: O autor (2026).}
+\end{table}

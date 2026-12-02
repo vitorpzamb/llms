@@ -1,0 +1,20 @@
+\begin{table}[htb]
+\centering
+\caption{Similaridade de cosseno das respostas por pipeline e modelo}
+\label{tab:qualidade_cosseno}
+\small
+\begin{tabular}{l|cc|cc|cc}
+\hline
+Pipeline & \multicolumn{2}{c|}{gemma:2b} & \multicolumn{2}{c|}{llama3} & \multicolumn{2}{c}{mistral} \\
+ & Média (DP) & Mediana & Média (DP) & Mediana & Média (DP) & Mediana \\
+\hline
+P1 & 0,6712 (0,1737) & 0,6981 & 0,7316 (0,1540) & 0,7638 & 0,7354 (0,1558) & 0,7674 \\
+P2 & 0,6947 (0,1745) & 0,7249 & 0,7364 (0,1705) & 0,7773 & 0,7496 (0,1695) & 0,7898 \\
+P3 & 0,7068 (0,1709) & 0,7361 & 0,7517 (0,1621) & 0,7918 & 0,7645 (0,1598) & 0,8020 \\
+P4 & 0,6883 (0,1748) & 0,7145 & 0,7241 (0,1740) & 0,7643 & 0,7390 (0,1732) & 0,7800 \\
+\hline
+P5 (oráculo) & 0,7209 (0,1622) & 0,7500 & 0,7759 (0,1450) & 0,8052 & 0,7874 (0,1431) & 0,8149 \\
+\hline
+\end{tabular}
+\legend{Nota: teto extrativo (Similaridade de cosseno) = 0,7919. DP = desvio padrão. n = 4.719 perguntas por célula.\\ Fonte: O autor (2026).}
+\end{table}

@@ -1,0 +1,6 @@
+repo,tipo,commit,refs,tamanho_mb
+ncbi/MedCPT-Cross-Encoder,model,75e855e5aaeda1e16da04a894207072d4b0db66a,refs/pr/3,438.0
+ncbi/MedCPT-Cross-Encoder,model,71caf65d4927987813984f54c284405a13fcca49,main,438.9
+sentence-transformers/all-MiniLM-L6-v2,model,1110a243fdf4706b3f48f1d95db1a4f5529b4d41,main,91.6
+cross-encoder/ms-marco-MiniLM-L-6-v2,model,233902d25c440f23af6f7d6e94d2946bac0bee0a,main,91.8
+enelpol/rag-mini-bioasq,dataset,8a845907dc1cff31d42fa6f7bb9c6eef5f3ae6f6,main,36.6

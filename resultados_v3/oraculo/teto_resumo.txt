@@ -1,0 +1,10 @@
+TETO EXTRATIVO (melhor frase dos 3 trechos do oráculo, por pergunta)
+  METEOR  médio: 0.4624   mediana: 0.4082
+  Cosseno médio: 0.7919   mediana: 0.8189
+  Perguntas sem frase (sem trecho correto): 1
+
+Para comparação, médias da v3 (média dos 3 modelos):
+  P1: METEOR 0.2722 | cosseno 0.7128
+  P2: METEOR 0.3042 | cosseno 0.7269
+  P3: METEOR 0.3219 | cosseno 0.7410
+  P4: METEOR 0.2939 | cosseno 0.7171

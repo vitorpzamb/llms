@@ -1,0 +1,79 @@
+
+==============================================================================================================
+QUALIDADE: METEOR  (diferença = A - B; r > 0 favorece A)
+==============================================================================================================
+  modelo     par  dif_media  dif_media_ic_inf  dif_media_ic_sup       r  r_ic_inf  r_ic_sup      efeito  A_vence_%  empate_%  B_vence_%  r_sem_empates  sinais_concordam  p_holm
+gemma:2b P2 - P1     0.0245            0.0199            0.0291  0.0760    0.0416    0.1094 desprezível    48.9299    1.6529    49.4172         0.0787              True  0.0000
+gemma:2b P3 - P1     0.0434            0.0386            0.0480  0.2191    0.1858    0.2501     pequeno    55.0540    1.3562    43.5897         0.2219              True  0.0000
+gemma:2b P4 - P1     0.0157            0.0113            0.0197  0.0088   -0.0252    0.0416 desprezível    46.3446    1.8012    51.8542         0.0112              True  0.6009
+gemma:2b P3 - P2     0.0189            0.0152            0.0224  0.1582    0.1264    0.1902     pequeno    40.1780   29.6037    30.2183         0.2003              True  0.0000
+gemma:2b P4 - P2    -0.0087           -0.0107           -0.0068 -0.1148   -0.1375   -0.0922     pequeno     6.5904   80.5679    12.8417        -0.3740              True  0.0000
+gemma:2b P3 - P4     0.0276            0.0240            0.0316  0.2323    0.1999    0.2638     pequeno    44.2679   27.1032    28.6289         0.2777              True  0.0000
+  llama3 P2 - P1     0.0309            0.0261            0.0357  0.1220    0.0906    0.1542     pequeno    51.6847    0.4238    47.8915         0.1227              True  0.0000
+  llama3 P3 - P1     0.0487            0.0436            0.0536  0.2498    0.2185    0.2804     pequeno    56.5162    0.5086    42.9752         0.2510              True  0.0000
+  llama3 P4 - P1     0.0189            0.0141            0.0237  0.0368    0.0034    0.0703 desprezível    48.3153    0.4874    51.1973         0.0374              True  0.0862
+  llama3 P3 - P2     0.0178            0.0140            0.0215  0.1360    0.1033    0.1700     pequeno    47.2982   14.3675    38.3344         0.1503              True  0.0000
+  llama3 P4 - P2    -0.0120           -0.0144           -0.0095 -0.0902   -0.1141   -0.0641 desprezível    10.1293   74.9947    14.8760        -0.3040              True  0.0000
+  llama3 P3 - P4     0.0298            0.0258            0.0337  0.2094    0.1785    0.2400     pequeno    50.3920   12.5238    37.0841         0.2301              True  0.0000
+ mistral P2 - P1     0.0406            0.0358            0.0457  0.2080    0.1755    0.2408     pequeno    55.6898    0.5086    43.8017         0.2089              True  0.0000
+ mistral P3 - P1     0.0572            0.0524            0.0625  0.3029    0.2716    0.3334       médio    58.2539    0.4238    41.3223         0.3040              True  0.0000
+ mistral P4 - P1     0.0305            0.0257            0.0353  0.1410    0.1082    0.1723     pequeno    52.8926    0.4874    46.6200         0.1417              True  0.0000
+ mistral P3 - P2     0.0166            0.0131            0.0202  0.1176    0.0837    0.1481     pequeno    44.4374   18.2242    37.3384         0.1371              True  0.0000
+ mistral P4 - P2    -0.0101           -0.0125           -0.0076 -0.0693   -0.0926   -0.0442 desprezível    10.2776   75.8000    13.9224        -0.2404              True  0.0001
+ mistral P3 - P4     0.0267            0.0229            0.0309  0.1752    0.1444    0.2095     pequeno    47.0862   16.4230    36.4908         0.2010              True  0.0000
+
+==============================================================================================================
+QUALIDADE: COSSENO  (diferença = A - B; r > 0 favorece A)
+==============================================================================================================
+  modelo     par  dif_media  dif_media_ic_inf  dif_media_ic_sup       r  r_ic_inf  r_ic_sup      efeito  A_vence_%  empate_%  B_vence_%  r_sem_empates  sinais_concordam  p_holm
+gemma:2b P2 - P1     0.0234            0.0198            0.0272  0.1772    0.1452    0.2098     pequeno    55.4567    0.3179    44.2255         0.1776              True  0.0000
+gemma:2b P3 - P1     0.0356            0.0317            0.0397  0.2795    0.2485    0.3118     pequeno    59.4406    0.2331    40.3263         0.2799              True  0.0000
+gemma:2b P4 - P1     0.0171            0.0130            0.0210  0.1180    0.0845    0.1514     pequeno    53.7402    0.3814    45.8784         0.1183              True  0.0000
+gemma:2b P3 - P2     0.0121            0.0096            0.0148  0.1172    0.0835    0.1486     pequeno    40.6654   25.3867    33.9479         0.1492              True  0.0000
+gemma:2b P4 - P2    -0.0064           -0.0081           -0.0047 -0.0506   -0.0734   -0.0264 desprezível     9.1969   79.0634    11.7398        -0.2360              True  0.0053
+gemma:2b P3 - P4     0.0185            0.0157            0.0214  0.1658    0.1338    0.1994     pequeno    43.0812   22.8862    34.0326         0.2092              True  0.0000
+  llama3 P2 - P1     0.0048            0.0014            0.0083  0.0827    0.0501    0.1155 desprezível    53.9945    0.0636    45.9419         0.0827              True  0.0000
+  llama3 P3 - P1     0.0200            0.0168            0.0235  0.2284    0.1979    0.2600     pequeno    58.3810    0.0636    41.5554         0.2285              True  0.0000
+  llama3 P4 - P1    -0.0075           -0.0113           -0.0040 -0.0223   -0.0539    0.0090 desprezível    50.5404    0.0424    49.4172        -0.0223              True  0.3685
+  llama3 P3 - P2     0.0152            0.0128            0.0177  0.1505    0.1198    0.1827     pequeno    47.7644   13.0324    39.2032         0.1694              True  0.0000
+  llama3 P4 - P2    -0.0123           -0.0144           -0.0103 -0.1382   -0.1632   -0.1134     pequeno     8.9426   74.6133    16.4442        -0.4070              True  0.0000
+  llama3 P3 - P4     0.0276            0.0246            0.0304  0.2480    0.2161    0.2797     pequeno    51.5152   11.2312    37.2537         0.2741              True  0.0000
+ mistral P2 - P1     0.0141            0.0108            0.0177  0.1799    0.1476    0.2137     pequeno    57.3427    0.1695    42.4878         0.1801              True  0.0000
+ mistral P3 - P1     0.0291            0.0258            0.0324  0.3076    0.2777    0.3395       médio    61.8775    0.1483    37.9741         0.3078              True  0.0000
+ mistral P4 - P1     0.0035            0.0000            0.0071  0.0862    0.0539    0.1192 desprezível    54.0793    0.1695    45.7512         0.0862              True  0.0000
+ mistral P3 - P2     0.0149            0.0126            0.0174  0.1429    0.1122    0.1766     pequeno    45.6665   16.9527    37.3808         0.1664              True  0.0000
+ mistral P4 - P2    -0.0106           -0.0124           -0.0087 -0.1132   -0.1368   -0.0882     pequeno     9.3452   75.2702    15.3846        -0.3642              True  0.0000
+ mistral P3 - P4     0.0255            0.0228            0.0284  0.2360    0.2046    0.2681     pequeno    49.4596   15.0879    35.4524         0.2686              True  0.0000
+
+==============================================================================================================
+TEMPO (segundos; diferença = A - B; r > 0 = A mais lento)
+==============================================================================================================
+
+tempo_retrieval_s (H3: P4 - P2 | H4: P3 - P4):
+  modelo     par  dif_media  dif_media_ic_inf  dif_media_ic_sup       r  r_ic_inf  r_ic_sup efeito  A_vence_%  empate_%  B_vence_%  r_sem_empates  sinais_concordam  p_holm
+gemma:2b P4 - P2    -0.0009           -0.0010           -0.0009 -0.9471   -0.9548   -0.9391 grande    10.8709    1.3562    87.7728        -0.9519              True  0.0000
+  llama3 P4 - P2    -0.0008           -0.0009           -0.0008 -0.8974   -0.9091   -0.8844 grande    11.4431    1.4198    87.1371        -0.9013              True  0.0000
+ mistral P4 - P2    -0.0008           -0.0009           -0.0008 -0.9123   -0.9231   -0.9010 grande     9.9809    1.2715    88.7476        -0.9154              True  0.0000
+gemma:2b P3 - P4     0.1984            0.1977            0.1991  1.0000    1.0000    1.0000 grande   100.0000    0.0000     0.0000         1.0000              True  0.0000
+  llama3 P3 - P4     0.1977            0.1970            0.1984  1.0000    1.0000    1.0000 grande   100.0000    0.0000     0.0000         1.0000              True  0.0000
+ mistral P3 - P4     0.1979            0.1972            0.1986  1.0000    1.0000    1.0000 grande   100.0000    0.0000     0.0000         1.0000              True  0.0000
+
+COMPLEMENTO, fora do veredito: tempo_total_s (busca + leitura + geração), P3 - P4
+  modelo     par  dif_media  dif_media_ic_inf  dif_media_ic_sup      r  r_ic_inf  r_ic_sup efeito  A_vence_%  empate_%  B_vence_%  r_sem_empates  sinais_concordam  p_holm
+gemma:2b P3 - P4     0.2115            0.2074            0.2157 0.9630    0.9546    0.9713 grande    95.6135    0.0212     4.3653         0.9630              True  0.0000
+  llama3 P3 - P4     0.1939            0.1718            0.2152 0.3805    0.3483    0.4089  médio    69.8241    0.0212    30.1547         0.3805              True  0.0000
+ mistral P3 - P4     0.1794            0.1623            0.1977 0.4164    0.3885    0.4483  médio    71.6253    0.0424    28.3323         0.4163              True  0.0000
+Diferença média como % do tempo total médio do P3: gemma:2b 34.6%, llama3 10.0%, mistral 10.5%
+
+==============================================================================================================
+VEREDITO (True = condição atendida)
+Critérios: 'melhor' = r > 0 e p Holm < 0.05; '≈' = IC 95% do r inteiro dentro de ±0.1
+Testes significativos em que média e r apontam para lados opostos: 0
+==============================================================================================================
+metrica   modelo  H1_P2>P1  H1_P3>P1  H1_P4>P1    H1  H2_P3>P2  H3_P4>P1  H3_P4≈P2  H3_busca_P4<P2    H3  H4_P3>P4  H4_busca_P3>P4   H4
+ meteor gemma:2b      True      True     False False      True     False     False            True False      True            True True
+ meteor   llama3      True      True     False False      True     False     False            True False      True            True True
+ meteor  mistral      True      True      True  True      True      True      True            True  True      True            True True
+cosseno gemma:2b      True      True      True  True      True      True      True            True  True      True            True True
+cosseno   llama3      True      True     False False      True     False     False            True False      True            True True
+cosseno  mistral      True      True      True  True      True      True     False            True False      True            True True

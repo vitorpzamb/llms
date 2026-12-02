@@ -1,0 +1,202 @@
+======================================================================
+INÍCIO 2026-11-16 17:47:20  |  modo: COMPLETO
+======================================================================
+[1/4] Corpus (ChromaDB)...
+  40,181 trechos
+[2/4] Clusters (K=15)...
+  15 clusters, de 1,801 a 3,707 trechos
+[3/4] Perguntas...
+  4,719 perguntas
+[4/4] Modelos de embedding e reranker (device=cuda)...
+
+Total de respostas: 56,628  |  já feitas: 0  |  pendentes: 56,628
+
+──────────────────────────────────────────────────────────────────────
+MODELO: llama3  |  17:47:26
+──────────────────────────────────────────────────────────────────────
+  Teste de cache: repetido 20 ms | depois de descarregar 266 ms -> OK, a descarga apaga o cache
+  [llama3] perguntas 100/4,719 | 1.9s por resposta | concluído   0.7% | falta ~27h59min | erros: 0 | 17:59:23
+  [llama3] perguntas 200/4,719 | 1.6s por resposta | concluído   1.4% | falta ~27h40min | erros: 0 | 18:11:14
+  [llama3] perguntas 300/4,719 | 1.5s por resposta | concluído   2.1% | falta ~27h09min | erros: 0 | 18:22:42
+  [llama3] perguntas 400/4,719 | 1.7s por resposta | concluído   2.8% | falta ~26h33min | erros: 0 | 18:33:46
+  [llama3] perguntas 500/4,719 | 1.8s por resposta | concluído   3.5% | falta ~26h20min | erros: 0 | 18:45:16
+  [llama3] perguntas 600/4,719 | 1.6s por resposta | concluído   4.2% | falta ~26h04min | erros: 0 | 18:56:39
+  [llama3] perguntas 700/4,719 | 1.6s por resposta | concluído   4.9% | falta ~25h58min | erros: 0 | 19:08:31
+  [llama3] perguntas 800/4,719 | 1.7s por resposta | concluído   5.7% | falta ~25h33min | erros: 0 | 19:19:17
+  [llama3] perguntas 900/4,719 | 1.8s por resposta | concluído   6.4% | falta ~25h27min | erros: 0 | 19:31:07
+  [llama3] perguntas 1,000/4,719 | 1.7s por resposta | concluído   7.1% | falta ~25h27min | erros: 0 | 19:43:31
+  [llama3] perguntas 1,100/4,719 | 1.6s por resposta | concluído   7.8% | falta ~25h18min | erros: 0 | 19:55:19
+  [llama3] perguntas 1,200/4,719 | 1.9s por resposta | concluído   8.5% | falta ~25h10min | erros: 0 | 20:07:18
+  [llama3] perguntas 1,300/4,719 | 1.9s por resposta | concluído   9.2% | falta ~25h01min | erros: 0 | 20:19:17
+  [llama3] perguntas 1,400/4,719 | 1.7s por resposta | concluído   9.9% | falta ~24h57min | erros: 0 | 20:31:44
+  [llama3] perguntas 1,500/4,719 | 1.6s por resposta | concluído  10.6% | falta ~24h45min | erros: 0 | 20:43:27
+  [llama3] perguntas 1,600/4,719 | 1.8s por resposta | concluído  11.3% | falta ~24h31min | erros: 0 | 20:54:52
+  [llama3] perguntas 1,700/4,719 | 1.8s por resposta | concluído  12.0% | falta ~24h17min | erros: 0 | 21:06:18
+  [llama3] perguntas 1,800/4,719 | 1.6s por resposta | concluído  12.7% | falta ~24h05min | erros: 0 | 21:18:02
+  [llama3] perguntas 1,900/4,719 | 1.6s por resposta | concluído  13.4% | falta ~23h52min | erros: 0 | 21:29:28
+  [llama3] perguntas 2,000/4,719 | 1.9s por resposta | concluído  14.1% | falta ~23h43min | erros: 0 | 21:41:40
+  [llama3] perguntas 2,100/4,719 | 1.8s por resposta | concluído  14.8% | falta ~23h30min | erros: 0 | 21:53:09
+  [llama3] perguntas 2,200/4,719 | 1.6s por resposta | concluído  15.5% | falta ~23h23min | erros: 0 | 22:05:40
+  [llama3] perguntas 2,300/4,719 | 1.6s por resposta | concluído  16.2% | falta ~23h14min | erros: 0 | 22:17:56
+  [llama3] perguntas 2,400/4,719 | 1.7s por resposta | concluído  17.0% | falta ~22h58min | erros: 0 | 22:28:55
+  [llama3] perguntas 2,500/4,719 | 1.8s por resposta | concluído  17.7% | falta ~22h46min | erros: 0 | 22:40:27
+  [llama3] perguntas 2,600/4,719 | 1.6s por resposta | concluído  18.4% | falta ~22h34min | erros: 0 | 22:52:11
+  [llama3] perguntas 2,700/4,719 | 1.5s por resposta | concluído  19.1% | falta ~22h21min | erros: 0 | 23:03:36
+  [llama3] perguntas 2,800/4,719 | 2.0s por resposta | concluído  19.8% | falta ~22h12min | erros: 0 | 23:16:03
+  [llama3] perguntas 2,900/4,719 | 1.9s por resposta | concluído  20.5% | falta ~22h01min | erros: 0 | 23:27:47
+  [llama3] perguntas 3,000/4,719 | 1.7s por resposta | concluído  21.2% | falta ~21h52min | erros: 0 | 23:40:14
+  [llama3] perguntas 3,100/4,719 | 1.6s por resposta | concluído  21.9% | falta ~21h41min | erros: 0 | 23:52:15
+  [llama3] perguntas 3,200/4,719 | 1.8s por resposta | concluído  22.6% | falta ~21h27min | erros: 0 | 00:03:25
+  [llama3] perguntas 3,300/4,719 | 1.9s por resposta | concluído  23.3% | falta ~21h16min | erros: 0 | 00:15:23
+  [llama3] perguntas 3,400/4,719 | 1.6s por resposta | concluído  24.0% | falta ~21h04min | erros: 0 | 00:27:04
+  [llama3] perguntas 3,500/4,719 | 1.6s por resposta | concluído  24.7% | falta ~20h53min | erros: 0 | 00:39:08
+  [llama3] perguntas 3,600/4,719 | 1.8s por resposta | concluído  25.4% | falta ~20h41min | erros: 0 | 00:50:53
+  [llama3] perguntas 3,700/4,719 | 1.8s por resposta | concluído  26.1% | falta ~20h29min | erros: 0 | 01:02:19
+  [llama3] perguntas 3,800/4,719 | 1.5s por resposta | concluído  26.8% | falta ~20h15min | erros: 0 | 01:13:28
+  [llama3] perguntas 3,900/4,719 | 1.4s por resposta | concluído  27.5% | falta ~20h00min | erros: 0 | 01:24:04
+  [llama3] perguntas 4,000/4,719 | 1.8s por resposta | concluído  28.3% | falta ~19h47min | erros: 0 | 01:35:12
+  [llama3] perguntas 4,100/4,719 | 1.8s por resposta | concluído  29.0% | falta ~19h35min | erros: 0 | 01:46:30
+  [llama3] perguntas 4,200/4,719 | 1.6s por resposta | concluído  29.7% | falta ~19h24min | erros: 0 | 01:58:38
+  [llama3] perguntas 4,300/4,719 | 1.5s por resposta | concluído  30.4% | falta ~19h11min | erros: 0 | 02:09:49
+  [llama3] perguntas 4,400/4,719 | 1.9s por resposta | concluído  31.1% | falta ~19h01min | erros: 0 | 02:22:01
+  [llama3] perguntas 4,500/4,719 | 1.9s por resposta | concluído  31.8% | falta ~18h49min | erros: 0 | 02:33:46
+  [llama3] perguntas 4,600/4,719 | 1.7s por resposta | concluído  32.5% | falta ~18h37min | erros: 0 | 02:45:26
+  [llama3] perguntas 4,700/4,719 | 1.6s por resposta | concluído  33.2% | falta ~18h25min | erros: 0 | 02:57:02
+  [llama3] perguntas 4,719/4,719 | 1.7s por resposta | concluído  33.3% | falta ~18h23min | erros: 0 | 02:59:25
+
+──────────────────────────────────────────────────────────────────────
+MODELO: mistral  |  02:59:25
+──────────────────────────────────────────────────────────────────────
+  Teste de cache: repetido 19 ms | depois de descarregar 458 ms -> OK, a descarga apaga o cache
+  [mistral] perguntas 100/4,719 | 1.6s por resposta | concluído  34.0% | falta ~18h10min | erros: 0 | 03:10:07
+  [mistral] perguntas 200/4,719 | 1.4s por resposta | concluído  34.7% | falta ~17h56min | erros: 0 | 03:20:43
+  [mistral] perguntas 300/4,719 | 1.4s por resposta | concluído  35.5% | falta ~17h42min | erros: 0 | 03:31:13
+  [mistral] perguntas 400/4,719 | 1.5s por resposta | concluído  36.2% | falta ~17h27min | erros: 0 | 03:40:54
+  [mistral] perguntas 500/4,719 | 1.6s por resposta | concluído  36.9% | falta ~17h13min | erros: 0 | 03:51:05
+  [mistral] perguntas 600/4,719 | 1.4s por resposta | concluído  37.6% | falta ~16h59min | erros: 0 | 04:00:59
+  [mistral] perguntas 700/4,719 | 1.4s por resposta | concluído  38.3% | falta ~16h46min | erros: 0 | 04:11:25
+  [mistral] perguntas 800/4,719 | 1.6s por resposta | concluído  39.0% | falta ~16h32min | erros: 0 | 04:21:33
+  [mistral] perguntas 900/4,719 | 1.7s por resposta | concluído  39.7% | falta ~16h19min | erros: 0 | 04:32:19
+  [mistral] perguntas 1,000/4,719 | 1.4s por resposta | concluído  40.4% | falta ~16h06min | erros: 0 | 04:42:40
+  [mistral] perguntas 1,100/4,719 | 1.4s por resposta | concluído  41.1% | falta ~15h53min | erros: 0 | 04:53:02
+  [mistral] perguntas 1,200/4,719 | 1.6s por resposta | concluído  41.8% | falta ~15h41min | erros: 0 | 05:03:32
+  [mistral] perguntas 1,300/4,719 | 1.7s por resposta | concluído  42.5% | falta ~15h28min | erros: 0 | 05:14:23
+  [mistral] perguntas 1,400/4,719 | 1.4s por resposta | concluído  43.2% | falta ~15h15min | erros: 0 | 05:24:37
+  [mistral] perguntas 1,500/4,719 | 1.4s por resposta | concluído  43.9% | falta ~15h03min | erros: 0 | 05:35:05
+  [mistral] perguntas 1,600/4,719 | 1.7s por resposta | concluído  44.6% | falta ~14h51min | erros: 0 | 05:45:52
+  [mistral] perguntas 1,700/4,719 | 1.6s por resposta | concluído  45.3% | falta ~14h38min | erros: 0 | 05:55:58
+  [mistral] perguntas 1,800/4,719 | 1.4s por resposta | concluído  46.0% | falta ~14h25min | erros: 0 | 06:06:17
+  [mistral] perguntas 1,900/4,719 | 1.5s por resposta | concluído  46.8% | falta ~14h13min | erros: 0 | 06:16:53
+  [mistral] perguntas 2,000/4,719 | 1.7s por resposta | concluído  47.5% | falta ~14h01min | erros: 0 | 06:27:57
+  [mistral] perguntas 2,100/4,719 | 1.6s por resposta | concluído  48.2% | falta ~13h49min | erros: 0 | 06:38:31
+  [mistral] perguntas 2,200/4,719 | 1.5s por resposta | concluído  48.9% | falta ~13h38min | erros: 0 | 06:49:48
+  [mistral] perguntas 2,300/4,719 | 1.5s por resposta | concluído  49.6% | falta ~13h26min | erros: 0 | 07:00:36
+  [mistral] perguntas 2,400/4,719 | 1.6s por resposta | concluído  50.3% | falta ~13h14min | erros: 0 | 07:10:38
+  [mistral] perguntas 2,500/4,719 | 1.6s por resposta | concluído  51.0% | falta ~13h01min | erros: 0 | 07:20:36
+  [mistral] perguntas 2,600/4,719 | 1.4s por resposta | concluído  51.7% | falta ~12h49min | erros: 0 | 07:31:12
+  [mistral] perguntas 2,700/4,719 | 1.4s por resposta | concluído  52.4% | falta ~12h37min | erros: 0 | 07:41:28
+  [mistral] perguntas 2,800/4,719 | 1.6s por resposta | concluído  53.1% | falta ~12h25min | erros: 0 | 07:52:00
+  [mistral] perguntas 2,900/4,719 | 1.6s por resposta | concluído  53.8% | falta ~12h13min | erros: 0 | 08:02:14
+  [mistral] perguntas 3,000/4,719 | 1.5s por resposta | concluído  54.5% | falta ~12h02min | erros: 0 | 08:13:07
+  [mistral] perguntas 3,100/4,719 | 1.4s por resposta | concluído  55.2% | falta ~11h50min | erros: 0 | 08:23:32
+  [mistral] perguntas 3,200/4,719 | 1.6s por resposta | concluído  55.9% | falta ~11h38min | erros: 0 | 08:33:37
+  [mistral] perguntas 3,300/4,719 | 1.6s por resposta | concluído  56.6% | falta ~11h26min | erros: 0 | 08:43:59
+  [mistral] perguntas 3,400/4,719 | 1.4s por resposta | concluído  57.3% | falta ~11h14min | erros: 0 | 08:54:30
+  [mistral] perguntas 3,500/4,719 | 1.5s por resposta | concluído  58.1% | falta ~11h03min | erros: 0 | 09:05:21
+  [mistral] perguntas 3,600/4,719 | 1.5s por resposta | concluído  58.8% | falta ~10h50min | erros: 0 | 09:15:02
+  [mistral] perguntas 3,700/4,719 | 1.6s por resposta | concluído  59.5% | falta ~10h39min | erros: 0 | 09:25:17
+  [mistral] perguntas 3,800/4,719 | 1.3s por resposta | concluído  60.2% | falta ~10h27min | erros: 0 | 09:35:15
+  [mistral] perguntas 3,900/4,719 | 1.4s por resposta | concluído  60.9% | falta ~10h15min | erros: 0 | 09:45:18
+  [mistral] perguntas 4,000/4,719 | 1.6s por resposta | concluído  61.6% | falta ~10h03min | erros: 0 | 09:55:43
+  [mistral] perguntas 4,100/4,719 | 1.7s por resposta | concluído  62.3% | falta ~9h52min | erros: 0 | 10:06:20
+  [mistral] perguntas 4,200/4,719 | 1.5s por resposta | concluído  63.0% | falta ~9h41min | erros: 0 | 10:17:21
+  [mistral] perguntas 4,300/4,719 | 1.5s por resposta | concluído  63.7% | falta ~9h29min | erros: 0 | 10:27:58
+  [mistral] perguntas 4,400/4,719 | 1.6s por resposta | concluído  64.4% | falta ~9h18min | erros: 0 | 10:38:22
+  [mistral] perguntas 4,500/4,719 | 1.6s por resposta | concluído  65.1% | falta ~9h06min | erros: 0 | 10:48:33
+  [mistral] perguntas 4,600/4,719 | 1.4s por resposta | concluído  65.8% | falta ~8h55min | erros: 0 | 10:58:54
+  [mistral] perguntas 4,700/4,719 | 1.4s por resposta | concluído  66.5% | falta ~8h43min | erros: 0 | 11:09:03
+  [mistral] perguntas 4,719/4,719 | 1.5s por resposta | concluído  66.7% | falta ~8h41min | erros: 0 | 11:11:20
+
+──────────────────────────────────────────────────────────────────────
+MODELO: gemma:2b  |  11:11:20
+──────────────────────────────────────────────────────────────────────
+  Teste de cache: repetido 10 ms | depois de descarregar 103 ms -> OK, a descarga apaga o cache
+  [gemma:2b] perguntas 100/4,719 | 0.5s por resposta | concluído  67.4% | falta ~8h27min | erros: 0 | 11:14:34
+  [gemma:2b] perguntas 200/4,719 | 0.4s por resposta | concluído  68.1% | falta ~8h12min | erros: 0 | 11:17:35
+  [gemma:2b] perguntas 300/4,719 | 0.4s por resposta | concluído  68.8% | falta ~7h58min | erros: 0 | 11:20:48
+  [gemma:2b] perguntas 400/4,719 | 0.5s por resposta | concluído  69.5% | falta ~7h43min | erros: 0 | 11:23:54
+  [gemma:2b] perguntas 500/4,719 | 0.5s por resposta | concluído  70.2% | falta ~7h29min | erros: 0 | 11:27:05
+  [gemma:2b] perguntas 600/4,719 | 0.4s por resposta | concluído  70.9% | falta ~7h16min | erros: 0 | 11:30:08
+  [gemma:2b] perguntas 700/4,719 | 0.4s por resposta | concluído  71.6% | falta ~7h02min | erros: 0 | 11:33:11
+  [gemma:2b] perguntas 800/4,719 | 0.5s por resposta | concluído  72.3% | falta ~6h49min | erros: 0 | 11:36:16
+  [gemma:2b] perguntas 900/4,719 | 0.5s por resposta | concluído  73.0% | falta ~6h35min | erros: 0 | 11:39:23
+  [gemma:2b] perguntas 1,000/4,719 | 0.4s por resposta | concluído  73.7% | falta ~6h23min | erros: 0 | 11:42:33
+  [gemma:2b] perguntas 1,100/4,719 | 0.4s por resposta | concluído  74.4% | falta ~6h10min | erros: 0 | 11:45:42
+  [gemma:2b] perguntas 1,200/4,719 | 0.5s por resposta | concluído  75.1% | falta ~5h57min | erros: 0 | 11:48:49
+  [gemma:2b] perguntas 1,300/4,719 | 0.5s por resposta | concluído  75.8% | falta ~5h45min | erros: 0 | 11:51:58
+  [gemma:2b] perguntas 1,400/4,719 | 0.4s por resposta | concluído  76.6% | falta ~5h33min | erros: 0 | 11:55:02
+  [gemma:2b] perguntas 1,500/4,719 | 0.4s por resposta | concluído  77.3% | falta ~5h20min | erros: 0 | 11:58:09
+  [gemma:2b] perguntas 1,600/4,719 | 0.5s por resposta | concluído  78.0% | falta ~5h09min | erros: 0 | 12:01:17
+  [gemma:2b] perguntas 1,700/4,719 | 0.5s por resposta | concluído  78.7% | falta ~4h57min | erros: 0 | 12:04:27
+  [gemma:2b] perguntas 1,800/4,719 | 0.4s por resposta | concluído  79.4% | falta ~4h45min | erros: 0 | 12:07:34
+  [gemma:2b] perguntas 1,900/4,719 | 0.4s por resposta | concluído  80.1% | falta ~4h34min | erros: 0 | 12:10:43
+  [gemma:2b] perguntas 2,000/4,719 | 0.5s por resposta | concluído  80.8% | falta ~4h23min | erros: 0 | 12:13:51
+  [gemma:2b] perguntas 2,100/4,719 | 0.5s por resposta | concluído  81.5% | falta ~4h11min | erros: 0 | 12:16:57
+  [gemma:2b] perguntas 2,200/4,719 | 0.4s por resposta | concluído  82.2% | falta ~4h00min | erros: 0 | 12:20:07
+  [gemma:2b] perguntas 2,300/4,719 | 0.4s por resposta | concluído  82.9% | falta ~3h49min | erros: 0 | 12:23:20
+  [gemma:2b] perguntas 2,400/4,719 | 0.5s por resposta | concluído  83.6% | falta ~3h39min | erros: 0 | 12:26:30
+  [gemma:2b] perguntas 2,500/4,719 | 0.5s por resposta | concluído  84.3% | falta ~3h28min | erros: 0 | 12:29:34
+  [gemma:2b] perguntas 2,600/4,719 | 0.4s por resposta | concluído  85.0% | falta ~3h18min | erros: 0 | 12:32:46
+  [gemma:2b] perguntas 2,700/4,719 | 0.4s por resposta | concluído  85.7% | falta ~3h07min | erros: 0 | 12:35:53
+  [gemma:2b] perguntas 2,800/4,719 | 0.5s por resposta | concluído  86.4% | falta ~2h57min | erros: 0 | 12:39:03
+  [gemma:2b] perguntas 2,900/4,719 | 0.5s por resposta | concluído  87.2% | falta ~2h47min | erros: 0 | 12:42:13
+  [gemma:2b] perguntas 3,000/4,719 | 0.4s por resposta | concluído  87.9% | falta ~2h37min | erros: 0 | 12:45:24
+  [gemma:2b] perguntas 3,100/4,719 | 0.4s por resposta | concluído  88.6% | falta ~2h27min | erros: 0 | 12:48:32
+  [gemma:2b] perguntas 3,200/4,719 | 0.5s por resposta | concluído  89.3% | falta ~2h17min | erros: 0 | 12:51:42
+  [gemma:2b] perguntas 3,300/4,719 | 0.5s por resposta | concluído  90.0% | falta ~2h07min | erros: 0 | 12:54:45
+  [gemma:2b] perguntas 3,400/4,719 | 0.4s por resposta | concluído  90.7% | falta ~1h58min | erros: 0 | 12:57:51
+  [gemma:2b] perguntas 3,500/4,719 | 0.4s por resposta | concluído  91.4% | falta ~1h48min | erros: 0 | 13:01:00
+  [gemma:2b] perguntas 3,600/4,719 | 0.5s por resposta | concluído  92.1% | falta ~1h39min | erros: 0 | 13:04:03
+  [gemma:2b] perguntas 3,700/4,719 | 0.5s por resposta | concluído  92.8% | falta ~1h29min | erros: 0 | 13:07:10
+  [gemma:2b] perguntas 3,800/4,719 | 0.4s por resposta | concluído  93.5% | falta ~1h20min | erros: 0 | 13:10:07
+  [gemma:2b] perguntas 3,900/4,719 | 0.4s por resposta | concluído  94.2% | falta ~1h11min | erros: 0 | 13:13:11
+  [gemma:2b] perguntas 4,000/4,719 | 0.5s por resposta | concluído  94.9% | falta ~1h02min | erros: 0 | 13:16:15
+  [gemma:2b] perguntas 4,100/4,719 | 0.5s por resposta | concluído  95.6% | falta ~0h53min | erros: 0 | 13:19:23
+  [gemma:2b] perguntas 4,200/4,719 | 0.4s por resposta | concluído  96.3% | falta ~0h44min | erros: 0 | 13:22:31
+  [gemma:2b] perguntas 4,300/4,719 | 0.4s por resposta | concluído  97.0% | falta ~0h35min | erros: 0 | 13:25:41
+  [gemma:2b] perguntas 4,400/4,719 | 0.5s por resposta | concluído  97.7% | falta ~0h27min | erros: 0 | 13:28:44
+  [gemma:2b] perguntas 4,500/4,719 | 0.5s por resposta | concluído  98.5% | falta ~0h18min | erros: 0 | 13:31:49
+  [gemma:2b] perguntas 4,600/4,719 | 0.4s por resposta | concluído  99.2% | falta ~0h10min | erros: 0 | 13:34:56
+  [gemma:2b] perguntas 4,700/4,719 | 0.4s por resposta | concluído  99.9% | falta ~0h01min | erros: 0 | 13:38:03
+  [gemma:2b] perguntas 4,719/4,719 | 0.4s por resposta | concluído 100.0% | falta ~0h00min | erros: 0 | 13:38:45
+
+======================================================================
+FIM 2026-11-17 13:38:45  |  56,628 respostas nesta execução em 19h51min  |  erros: 0
+
+P1: 14,157 linhas
+          meteor  cosseno  tempo_total_s  tokens_resposta
+modelo                                                   
+gemma:2b  0.2332   0.6712         0.3287          42.3910
+llama3    0.2922   0.7316         1.4108          79.8231
+mistral   0.2910   0.7354         1.2736          73.5698
+
+P2: 14,157 linhas
+          meteor  cosseno  tempo_total_s  tokens_resposta
+modelo                                                   
+gemma:2b  0.2577   0.6947         0.4034          38.3329
+llama3    0.3231   0.7364         1.7342          80.0992
+mistral   0.3317   0.7496         1.5298          65.0801
+
+P3: 14,157 linhas
+          meteor  cosseno  tempo_total_s  tokens_resposta
+modelo                                                   
+gemma:2b  0.2766   0.7068         0.6112          39.3602
+llama3    0.3410   0.7517         1.9371          80.4651
+mistral   0.3483   0.7645         1.7131          64.3749
+
+P4: 14,157 linhas
+          meteor  cosseno  tempo_total_s  tokens_resposta
+modelo                                                   
+gemma:2b  0.2489   0.6883         0.3997          37.8623
+llama3    0.3112   0.7241         1.7432          80.5156
+mistral   0.3216   0.7390         1.5337          65.2208

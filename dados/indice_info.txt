@@ -1,0 +1,7 @@
+Gerado em: 2026-11-12 21:53:40
+Corpus: enelpol/rag-mini-bioasq (text-corpus)
+Trechos indexados: 40181
+Modelo de embedding: all-MiniLM-L6-v2 (normalizado)
+Distância: cosseno (hnsw:space=cosine)
+chromadb: 1.5.9
+Duração: 100s

@@ -1,0 +1,20 @@
+\begin{table}[htb]
+\centering
+\caption{METEOR das respostas por pipeline e modelo}
+\label{tab:qualidade_meteor}
+\small
+\begin{tabular}{l|cc|cc|cc}
+\hline
+Pipeline & \multicolumn{2}{c|}{gemma:2b} & \multicolumn{2}{c|}{llama3} & \multicolumn{2}{c}{mistral} \\
+ & Média (DP) & Mediana & Média (DP) & Mediana & Média (DP) & Mediana \\
+\hline
+P1 & 0,2332 (0,1522) & 0,1947 & 0,2922 (0,1369) & 0,2714 & 0,2910 (0,1492) & 0,2629 \\
+P2 & 0,2577 (0,1946) & 0,2012 & 0,3231 (0,1895) & 0,2814 & 0,3317 (0,2077) & 0,2790 \\
+P3 & 0,2766 (0,2032) & 0,2190 & 0,3410 (0,1933) & 0,3024 & 0,3483 (0,2110) & 0,3005 \\
+P4 & 0,2489 (0,1911) & 0,1922 & 0,3112 (0,1848) & 0,2703 & 0,3216 (0,2029) & 0,2729 \\
+\hline
+P5 (oráculo) & 0,2932 (0,2086) & 0,2344 & 0,3718 (0,2023) & 0,3306 & 0,3761 (0,2169) & 0,3322 \\
+\hline
+\end{tabular}
+\legend{Nota: teto extrativo (METEOR) = 0,4624. DP = desvio padrão. n = 4.719 perguntas por célula.\\ Fonte: O autor (2026).}
+\end{table}

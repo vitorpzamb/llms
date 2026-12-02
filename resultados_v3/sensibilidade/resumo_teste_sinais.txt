@@ -1,0 +1,110 @@
+
+====================================================================================================
+TESTE DOS SINAIS (entre as perguntas sem empate)
+====================================================================================================
+metrica   modelo     par  vitorias_A  vitorias_B  empates  A_vence_%_nao_empates  ic_inf_%  ic_sup_%  p_sinais_holm
+ meteor gemma:2b P2 - P1        2309        2332       78                49.7522   48.3145   51.1903         0.8980
+ meteor gemma:2b P3 - P1        2598        2057       64                55.8110   54.3801   57.2322         0.0000
+ meteor gemma:2b P4 - P1        2187        2447       85                47.1946   45.7602   48.6337         0.0008
+ meteor gemma:2b P3 - P2        1896        1426     1397                57.0741   55.3837   58.7481         0.0000
+ meteor gemma:2b P4 - P2         311         606     3802                33.9149   30.9235   37.0405         0.0000
+ meteor gemma:2b P3 - P4        2089        1351     1279                60.7267   59.0837   62.3459         0.0000
+ meteor   llama3 P2 - P1        2439        2260       20                51.9047   50.4751   53.3311         0.0376
+ meteor   llama3 P3 - P1        2667        2028       24                56.8051   55.3832   58.2159         0.0000
+ meteor   llama3 P4 - P1        2280        2416       23                48.5520   47.1243   49.9820         0.1465
+ meteor   llama3 P3 - P2        2232        1809      678                55.2339   53.6965   56.7613         0.0000
+ meteor   llama3 P4 - P2         478         702     3539                40.5085   37.7427   43.3359         0.0000
+ meteor   llama3 P3 - P4        2378        1750      591                57.6066   56.0927   59.1064         0.0000
+ meteor  mistral P2 - P1        2628        2067       24                55.9744   54.5502   57.3889         0.0000
+ meteor  mistral P3 - P1        2749        1950       20                58.5018   57.0866   59.9031         0.0000
+ meteor  mistral P4 - P1        2496        2200       23                53.1516   51.7224   54.5757         0.0001
+ meteor  mistral P3 - P2        2097        1762      860                54.3405   52.7654   55.9070         0.0000
+ meteor  mistral P4 - P2         485         657     3577                42.4694   39.6325   45.3567         0.0000
+ meteor  mistral P3 - P4        2222        1722      775                56.3387   54.7855   57.8797         0.0000
+cosseno gemma:2b P2 - P1        2617        2087       15                55.6335   54.2097   57.0481         0.0000
+cosseno gemma:2b P3 - P1        2805        1903       11                59.5794   58.1704   60.9729         0.0000
+cosseno gemma:2b P4 - P1        2536        2165       18                53.9460   52.5185   55.3670         0.0000
+cosseno gemma:2b P3 - P2        1919        1602     1198                54.5016   52.8527   56.1406         0.0000
+cosseno gemma:2b P4 - P2         434         554     3731                43.9271   40.8619   47.0394         0.0008
+cosseno gemma:2b P3 - P4        2033        1606     1080                55.8670   54.2483   57.4733         0.0000
+cosseno   llama3 P2 - P1        2548        2168        3                54.0288   52.6038   55.4474         0.0000
+cosseno   llama3 P3 - P1        2755        1961        3                58.4182   57.0052   59.8174         0.0000
+cosseno   llama3 P4 - P1        2385        2332        2                50.5618   49.1351   51.9875         0.8980
+cosseno   llama3 P3 - P2        2254        1850      615                54.9220   53.3958   56.4390         0.0000
+cosseno   llama3 P4 - P2         422         776     3521                35.2254   32.5716   37.9736         0.0000
+cosseno   llama3 P3 - P4        2431        1758      530                58.0329   56.5318   59.5194         0.0000
+cosseno  mistral P2 - P1        2706        2005        8                57.4400   56.0226   58.8453         0.0000
+cosseno  mistral P3 - P1        2920        1792        7                61.9694   60.5741   63.3453         0.0000
+cosseno  mistral P4 - P1        2552        2159        8                54.1711   52.7455   55.5899         0.0000
+cosseno  mistral P3 - P2        2155        1764      800                54.9885   53.4268   56.5405         0.0000
+cosseno  mistral P4 - P2         441         726     3552                37.7892   35.0517   40.6068         0.0000
+cosseno  mistral P3 - P4        2334        1673      712                58.2481   56.7140   59.7664         0.0000
+
+====================================================================================================
+CONCLUSÃO 'A > B' POR TESTE
+====================================================================================================
+metrica   modelo     par  sup_sinais  sup_wilcoxon  sup_t
+ meteor gemma:2b P2 - P1       False          True   True
+ meteor gemma:2b P3 - P1        True          True   True
+ meteor gemma:2b P4 - P1       False         False   True
+ meteor gemma:2b P3 - P2        True          True   True
+ meteor gemma:2b P4 - P2       False         False  False
+ meteor gemma:2b P3 - P4        True          True   True
+ meteor   llama3 P2 - P1        True          True   True
+ meteor   llama3 P3 - P1        True          True   True
+ meteor   llama3 P4 - P1       False         False   True
+ meteor   llama3 P3 - P2        True          True   True
+ meteor   llama3 P4 - P2       False         False  False
+ meteor   llama3 P3 - P4        True          True   True
+ meteor  mistral P2 - P1        True          True   True
+ meteor  mistral P3 - P1        True          True   True
+ meteor  mistral P4 - P1        True          True   True
+ meteor  mistral P3 - P2        True          True   True
+ meteor  mistral P4 - P2       False         False  False
+ meteor  mistral P3 - P4        True          True   True
+cosseno gemma:2b P2 - P1        True          True   True
+cosseno gemma:2b P3 - P1        True          True   True
+cosseno gemma:2b P4 - P1        True          True   True
+cosseno gemma:2b P3 - P2        True          True   True
+cosseno gemma:2b P4 - P2       False         False  False
+cosseno gemma:2b P3 - P4        True          True   True
+cosseno   llama3 P2 - P1        True          True   True
+cosseno   llama3 P3 - P1        True          True   True
+cosseno   llama3 P4 - P1       False         False  False
+cosseno   llama3 P3 - P2        True          True   True
+cosseno   llama3 P4 - P2       False         False  False
+cosseno   llama3 P3 - P4        True          True   True
+cosseno  mistral P2 - P1        True          True   True
+cosseno  mistral P3 - P1        True          True   True
+cosseno  mistral P4 - P1        True          True  False
+cosseno  mistral P3 - P2        True          True   True
+cosseno  mistral P4 - P2       False         False  False
+cosseno  mistral P3 - P4        True          True   True
+
+Comparações em que sinais e Wilcoxon discordam: 1
+metrica   modelo     par  A_vence_%_nao_empates  p_sinais_holm     r  p_holm
+ meteor gemma:2b P2 - P1                49.7522          0.898 0.076     0.0
+Comparações em que sinais e teste t discordam: 4
+metrica   modelo     par  A_vence_%_nao_empates  p_sinais_holm  dif_media  p_t_holm
+ meteor gemma:2b P2 - P1                49.7522         0.8980     0.0245    0.0000
+ meteor gemma:2b P4 - P1                47.1946         0.0008     0.0157    0.0000
+ meteor   llama3 P4 - P1                48.5520         0.1465     0.0189    0.0000
+cosseno  mistral P4 - P1                54.1711         0.0000     0.0035    0.0523
+
+====================================================================================================
+VEREDITO DAS HIPÓTESES: teste dos sinais nas superioridades (equivalência e tempo como no script 14)
+====================================================================================================
+metrica   modelo  H1_P2>P1  H1_P3>P1  H1_P4>P1    H1   H2    H3   H4
+ meteor gemma:2b     False      True     False False True False True
+ meteor   llama3      True      True     False False True False True
+ meteor  mistral      True      True      True  True True  True True
+cosseno gemma:2b      True      True      True  True True  True True
+cosseno   llama3      True      True     False False True False True
+cosseno  mistral      True      True      True  True True False True
+
+Casos sustentados (de 6):
+    Wilcoxon (original)  Teste dos sinais
+H1                    3                 3
+H2                    6                 6
+H3                    2                 2
+H4                    6                 6

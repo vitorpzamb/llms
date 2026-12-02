@@ -1,0 +1,82 @@
+===== python =====
+3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+
+===== sistema =====
+Windows-11-10.0.22631-SP0
+
+===== cpu =====
+
+
+Name                      : Intel(R) Core(TM) i9-10900F CPU @ 2.80GHz
+NumberOfCores             : 10
+NumberOfLogicalProcessors : 20
+MaxClockSpeed             : 2808
+
+
+
+
+
+===== ram =====
+
+Manufacturer PartNumber              Capacity Speed
+------------ ----------              -------- -----
+Kingston     KHX3000C16D4/16GX    17179869184  2400
+Kingston     KHX3000C16D4/16GX    17179869184  2400
+
+
+
+
+===== disco =====
+
+Model                          Size InterfaceType
+-----                          ---- -------------
+SanDisk SSD PLUS 480GB 480101368320 IDE          
+
+
+
+
+===== windows =====
+
+
+Caption     : Microsoft Windows 11 Pro
+Version     : 10.0.22631
+BuildNumber : 22631
+
+
+
+
+
+===== gpu_resumo =====
+Wed Nov 18 17:35:08 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 621.24                 KMD Version: 621.24        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4060 Ti   WDDM  |   00000000:01:00.0  On |                  N/A |
+|  0%   52C    P8              8W /  165W |     623MiB /   8188MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            2948    C+G   ...ms\Microsoft VS Code\Code.exe      N/A      |
+|    0   N/A  N/A            5360    C+G   ....0.4341.46\msedgewebview2.exe      N/A      |
+|    0   N/A  N/A            6392    C+G   ...IA App\CEF\NVIDIA Overlay.exe      N/A      |
+|    0   N/A  N/A            6888    C+G   ...Chrome\Application\chrome.exe      N/A      |
+|    0   N/A  N/A            7328    C+G   ...y\StartMenuExperienceHost.exe      N/A      |
+|    0   N/A  N/A            7620    C+G   ...IA App\CEF\NVIDIA Overlay.exe      N/A      |
+|    0   N/A  N/A            7844    C+G   ..._cw5n1h2txyewy\SearchHost.exe      N/A      |
+|    0   N/A  N/A            8160    C+G   C:\Windows\explorer.exe               N/A      |
+|    0   N/A  N/A           10336    C+G   ...xyewy\ShellExperienceHost.exe      N/A      |
+|    0   N/A  N/A           15108    C+G   ...Chrome\Application\chrome.exe      N/A      |
+|    0   N/A  N/A           15296    C+G   ...t\Edge\Application\msedge.exe      N/A      |
+|    0   N/A  N/A           15740    C+G   ...ntrolPanel\SystemSettings.exe      N/A      |
+|    0   N/A  N/A           15876    C+G   C:\Windows\System32\WWAHost.exe       N/A      |
+|    0   N/A  N/A           17604    C+G   ...8bbwe\PhoneExperienceHost.exe      N/A      |
++-----------------------------------------------------------------------------------------+

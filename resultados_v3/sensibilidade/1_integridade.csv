@@ -1,0 +1,13 @@
+pipeline,modelo,linhas,ids_unicos,duplicadas,fora_do_dataset,faltando,meteor_nulo,cosseno_nulo,tempo_nulo
+P1,gemma:2b,4719,4719,0,0,0,0,0,0
+P1,llama3,4719,4719,0,0,0,0,0,0
+P1,mistral,4719,4719,0,0,0,0,0,0
+P2,gemma:2b,4719,4719,0,0,0,0,0,0
+P2,llama3,4719,4719,0,0,0,0,0,0
+P2,mistral,4719,4719,0,0,0,0,0,0
+P3,gemma:2b,4719,4719,0,0,0,0,0,0
+P3,llama3,4719,4719,0,0,0,0,0,0
+P3,mistral,4719,4719,0,0,0,0,0,0
+P4,gemma:2b,4719,4719,0,0,0,0,0,0
+P4,llama3,4719,4719,0,0,0,0,0,0
+P4,mistral,4719,4719,0,0,0,0,0,0

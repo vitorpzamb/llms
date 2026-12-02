@@ -1,0 +1,4 @@
+modelo,tamanho_carregado_gb,na_vram_gb,vram_gpu_antes_mb,vram_gpu_depois_mb
+llama3,5.02,5.02,612,5495
+mistral,4.96,4.96,570,5431
+gemma:2b,1.87,1.87,564,2475

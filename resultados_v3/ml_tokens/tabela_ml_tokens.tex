@@ -1,0 +1,16 @@
+\begin{table}[htb]
+\centering
+\caption{Desempenho na previsão dos tokens de saída}
+\label{tab:ml_tokens}
+\small
+\begin{tabular}{lccc}
+\hline
+Modelo & MAE (tokens) & RMSE (tokens) & $R^2$ \\
+\hline
+Baseline 1 (média geral) & 28,67 (0,20) & 37,88 (0,75) & -0,000 (0,000) \\
+Baseline 2 (modelo x pipeline) & 23,45 (0,21) & 33,78 (0,75) & 0,204 (0,007) \\
+XGBoost & 21,80 (0,35) & 31,74 (0,72) & 0,298 (0,017) \\
+\hline
+\end{tabular}
+\legend{Nota: média (desvio padrão) em validação cruzada de 5 partes agrupada por pergunta; n = 56.628 respostas (4 pipelines $\times$ 3 modelos $\times$ 4.719 perguntas).\\ Fonte: O autor (2026).}
+\end{table}

@@ -1,0 +1,9 @@
+Tempo por etapa da busca (ms), GPU para embedding e reranker, NumPy (CPU) para as buscas
+
+                     mean       50%       95%
+t_embedding_ms      6.431     6.340     7.453
+t_busca_p2_ms       2.545     2.536     2.666
+t_rerank_p3_ms    199.026   215.106   220.650
+t_rota_p4_ms        0.034     0.031     0.044
+t_busca_p4_ms       2.057     2.084     2.346
+n_comparados_p4  8394.431  8324.000  9959.000

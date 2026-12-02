@@ -1,0 +1,125 @@
+
+====================================================================================================
+PARTE 0. INTEGRIDADE DA BASE E GRUPOS DE PERGUNTAS
+====================================================================================================
+Linhas: 56,628 | esperado (4 pipelines x 3 modelos x perguntas): 56,628
+Duplicadas (pipeline, modelo, pergunta): 0
+Ausentes: tokens_resposta 0 | tokens_prompt 0 | pergunta 0
+Valores inválidos: tokens_resposta <= 0: 0 | tokens_prompt <= 0: 0
+Extremos: tokens_resposta >= 512 (limite): 8 | > p99,9 (273): 56
+Ausência estrutural esperada: similaridade só em P2-P4 e nota do reranqueador só no P3:
+            sim    rer
+pipeline              
+P1          0.0    0.0
+P2        100.0    0.0
+P3        100.0  100.0
+P4        100.0    0.0
+
+Grupos de perguntas conectadas: 3,655 (validação e bootstrap agrupados por eles)
+Observações: 56,628 | perguntas: 4,719
+
+====================================================================================================
+PARTE 1. ANÁLISE EXPLORATÓRIA DOS TOKENS DE SAÍDA
+====================================================================================================
+Geral: média 62.3 | dp 37.9 | variância/média 23.0 (1 = Poisson; > 1 = sobredispersão)
+Quantis (0, 5, 25, 50, 75, 95, 100%): 3 | 23 | 33 | 54 | 81 | 132 | 512
+Respostas no limite de 512 tokens: 8
+
+Por modelo x pipeline:
+                    mean    std  median  min  max    cv
+modelo   pipeline                                      
+gemma:2b P1        42.39  18.19    39.0   15  512  0.43
+         P2        38.33  18.62    32.0   13  452  0.49
+         P3        39.36  18.61    33.0   14  253  0.47
+         P4        37.86  18.39    32.0   13  452  0.49
+llama3   P1        79.82  27.31    78.0    3  304  0.34
+         P2        80.10  45.96    72.0    3  512  0.57
+         P3        80.47  46.99    72.0    3  512  0.58
+         P4        80.52  44.91    73.0    3  512  0.56
+mistral  P1        73.57  21.97    71.0   15  234  0.30
+         P2        65.08  40.24    57.0    8  512  0.62
+         P3        64.37  39.60    56.0    4  512  0.62
+         P4        65.22  39.73    58.0    8  512  0.61
+
+Variância explicada só pelo modelo: 20.1% | por modelo x pipeline: 20.5% | sobra dentro das combinações: 79.5%
+
+Média de tokens de saída por primeira palavra da pergunta (todas as combinações):
+                  count  mean   std
+primeira_palavra                   
+where               612  45.4  27.6
+which             12180  54.6  34.6
+has                 612  54.8  29.2
+outra              4848  56.8  37.5
+is                 8016  62.1  33.5
+do                  648  63.8  36.5
+what              17736  64.0  37.9
+are                2184  64.4  34.6
+how                1656  64.9  40.2
+does               1980  65.0  36.2
+can                1524  67.3  34.2
+list               3216  77.3  49.6
+describe           1416  85.7  48.2
+
+====================================================================================================
+PARTE 2. XGBOOST x LINHAS DE BASE (validação cruzada de 5 partes, agrupada por grupos de perguntas)
+====================================================================================================
+Média (desvio entre as dobras):
+                                   MAE           RMSE            R2       
+                                  mean    std    mean    std   mean    std
+modelo_ml                                                                 
+Baseline 1 (média geral)        28.672  0.203  37.876  0.753 -0.000  0.000
+Baseline 2 (modelo x pipeline)  23.455  0.210  33.778  0.751  0.204  0.007
+XGBoost                         21.805  0.353  31.736  0.722  0.298  0.017
+
+Redução do MAE do XGBoost em relação à Baseline 2: 1.65 tokens (7.0%)
+XGBoost melhor que a Baseline 2 em 5 de 5 dobras
+
+MAE por modelo de linguagem (previsões fora da amostra):
+  modelo  Baseline 1 (média geral)  Baseline 2 (modelo x pipeline)  XGBoost  media_tokens
+gemma:2b                     26.37                           12.39    11.76         39.49
+  llama3                     32.16                           30.64    28.38         80.23
+ mistral                     27.49                           27.34    25.27         67.06
+
+MAE por pipeline (previsões fora da amostra):
+pipeline  Baseline 1 (média geral)  Baseline 2 (modelo x pipeline)  XGBoost  media_tokens
+      P1                     21.58                           15.84    15.08         65.26
+      P2                     31.03                           25.96    24.02         61.17
+      P3                     31.18                           26.52    24.37         61.40
+      P4                     30.89                           25.50    23.75         61.20
+
+Sobreajuste do XGBoost (treino x teste, por dobra):
+ dobra  MAE_treino  RMSE_treino  R2_treino  MAE_teste  RMSE_teste  R2_teste
+     1      19.285       27.381      0.478     21.488      31.096     0.322
+     2      19.290       27.315      0.473     21.765      32.468     0.302
+     3      19.342       27.480      0.481     21.490      30.839     0.296
+     4      19.315       27.353      0.477     21.951      32.068     0.293
+     5      19.133       27.147      0.487     22.329      32.211     0.276
+MAE médio: treino 19.27 | teste 21.80 | diferença 2.53 (o que importa é o teste ficar estável entre as dobras e abaixo das linhas de base)
+
+Melhora do XGBoost sobre a Baseline 2 (bootstrap por grupos, 1000 reamostragens):
+  MAE:  1.65 tokens | IC 95% [1.49; 1.83]
+  RMSE: 2.04 tokens | IC 95% [1.75; 2.35]
+
+====================================================================================================
+PARTE 3. IMPORTÂNCIA DAS VARIÁVEIS
+====================================================================================================
+Permutação = aumento do MAE (tokens) ao embaralhar a variável | SHAP = contribuição média absoluta (escala log)
+                                 mean    std  shap_medio_abs
+Modelo de linguagem             8.443  0.173           0.248
+Primeira palavra (tipo)         2.523  0.180           0.093
+Similaridade média dos trechos  1.360  0.223           0.072
+Tokens do prompt                1.242  0.226           0.053
+Palavras da pergunta            0.490  0.069           0.038
+Nota do reranqueador            0.109  0.034           0.010
+Pipeline                        0.088  0.024           0.011
+
+====================================================================================================
+PARTE 4. DIAGNÓSTICO DOS ERROS (XGBoost, fora da amostra)
+====================================================================================================
+Erro médio (viés): +0.08 | mediana -4.09 | |erro| <= 10 tokens: 35.7% | <= 20: 60.9%
+Erro médio por modelo x pipeline (viés):
+pipeline    P1    P2    P3    P4
+modelo                          
+gemma:2b -0.30  0.10  0.11 -0.06
+llama3    0.21 -0.08  0.31  0.36
+mistral   0.18  0.17 -0.27  0.27
